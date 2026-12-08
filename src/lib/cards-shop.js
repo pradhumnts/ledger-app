@@ -1,5 +1,5 @@
 import { randomInt } from "node:crypto";
-import { CARD_SLUG, FREE_CARD_THEME, normalizeCard } from "@/lib/cards";
+import { CARD_SLUG, CARD_TEMPLATES, FREE_CARD_THEME, normalizeCard } from "@/lib/cards";
 import { cardUrl } from "@/lib/cards-server";
 
 const SLUG_ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789";
@@ -24,10 +24,13 @@ export function parseShopCardInput(input = {}, previous = null) {
     name: str(input.name ?? prev.name, 80),
     title: str(input.title ?? prev.title, 80),
     company: str(input.company ?? prev.company, 80),
+    category: str(input.category ?? prev.category, 80),
     headline: str(input.headline ?? prev.headline, 140),
     bio: str(input.bio ?? prev.bio, 600),
     photo: str(input.photo ?? prev.photo, 500),
+    cover: str(input.cover ?? prev.cover, 500),
     logo: str(input.logo ?? prev.logo, 500),
+    monogram: str(input.monogram ?? prev.monogram, 4),
     phone: str(input.phone ?? prev.phone, 32),
     whatsapp:
       input.whatsapp === false
@@ -40,7 +43,11 @@ export function parseShopCardInput(input = {}, previous = null) {
     website: str(input.website ?? prev.website, 300),
     address: str(input.address ?? prev.address, 200),
     mapUrl: str(input.mapUrl ?? prev.mapUrl, 300),
+    googleReview: str(input.googleReview ?? prev.googleReview, 300),
     status: str(input.status ?? prev.status, 60),
+    holiday: str(input.holiday ?? prev.holiday, 160),
+    ctaLabel: str(input.ctaLabel ?? prev.ctaLabel, 60),
+    ctaUrl: str(input.ctaUrl ?? prev.ctaUrl, 300),
     socials:
       input.socials && typeof input.socials === "object"
         ? input.socials
@@ -52,12 +59,17 @@ export function parseShopCardInput(input = {}, previous = null) {
       : Array.isArray(prev.links)
         ? prev.links
         : [],
-    // Shop always writes the free MoneyKit theme for now. Paid theme ids stay
-    // in CARD_THEMES for the future picker; ignore them until unlocks exist.
-    theme: FREE_CARD_THEME,
+    // Apply any known template id. Shop free path defaults to moneykit; paid
+    // templates can be set explicitly while previews are being built.
+    theme: CARD_TEMPLATES[input.theme]
+      ? input.theme
+      : CARD_TEMPLATES[prev.theme]
+        ? prev.theme
+        : FREE_CARD_THEME,
   };
 
   if (input.photoRemove) card.photo = "";
+  if (input.coverRemove) card.cover = "";
   if (input.logoRemove) card.logo = "";
 
   if (!card.name) return { ok: false, error: "Add your name.", field: "name" };

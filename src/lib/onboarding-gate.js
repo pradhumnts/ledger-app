@@ -50,9 +50,13 @@ export function isStickerPath(pathname) {
   return Boolean(pathname?.startsWith("/q/"));
 }
 
-/** Digital business cards (`/c/SLUG`), a private preview for now. */
+/** Digital business cards (`/c/SLUG`) and template preview pages. */
 export function isCardPath(pathname) {
-  return Boolean(pathname?.startsWith("/c/"));
+  return (
+    Boolean(pathname?.startsWith("/c/")) ||
+    pathname === "/card-preview" ||
+    Boolean(pathname?.startsWith("/card-preview/"))
+  );
 }
 
 /**

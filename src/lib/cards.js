@@ -3,34 +3,25 @@
  * card as loose JSON; everything here reads it defensively. Pure module.
  */
 
-export const CARD_SLUG = /^[a-z0-9]{8,32}$/;
+import {
+  CARD_TEMPLATES,
+  CARD_THEMES,
+  DEFAULT_CARD_THEME,
+  FREE_CARD_THEME,
+  isFreeCardTheme,
+  resolveCardTemplate,
+} from "./card-templates.js";
 
-/**
- * Card layouts. Free shops always get `moneykit` (forest). Paid themes are
- * catalogued here for the future shop picker — `/c/SLUG` still renders the
- * free MoneyKit card until paid unlocks ship.
- */
-export const FREE_CARD_THEME = "moneykit";
-export const CARD_THEMES = {
-  moneykit: {
-    label: "MoneyKit",
-    free: true,
-    from: "#062D1A",
-    to: "#0a3d24",
-    accent: "#c1f07f",
-    glow: "#c1f07f",
-  },
-  // Paid (not selectable in shop yet).
-  midnight: { label: "Midnight", free: false, from: "#0b1222", to: "#1d2b4f", accent: "#d9b77e", glow: "#4c6fff" },
-  emerald: { label: "Emerald", free: false, from: "#04261f", to: "#0f4a3c", accent: "#9fe0bf", glow: "#2fd39a" },
-  plum: { label: "Plum", free: false, from: "#1c0f33", to: "#3b2470", accent: "#cdb8ff", glow: "#9a5cff" },
-  graphite: { label: "Graphite", free: false, from: "#0d0d0f", to: "#2a2a30", accent: "#f2f2f2", glow: "#7c7c92" },
+export {
+  CARD_TEMPLATES,
+  CARD_THEMES,
+  DEFAULT_CARD_THEME,
+  FREE_CARD_THEME,
+  isFreeCardTheme,
+  resolveCardTemplate,
 };
-export const DEFAULT_CARD_THEME = FREE_CARD_THEME;
 
-export function isFreeCardTheme(theme) {
-  return !theme || CARD_THEMES[theme]?.free === true || theme === FREE_CARD_THEME;
-}
+export const CARD_SLUG = /^[a-z0-9]{8,32}$/;
 
 export const CARD_SOCIALS = [
   { id: "linkedin", label: "LinkedIn", url: (h) => `https://www.linkedin.com/in/${h}` },
@@ -107,17 +98,24 @@ export function normalizeCard(input) {
     name: str(card.name, 80),
     title: str(card.title, 80),
     company: str(card.company, 80),
+    category: str(card.category, 80),
     headline: str(card.headline, 140),
     bio: str(card.bio, 600),
     photo: webUrl(card.photo),
+    cover: webUrl(card.cover),
     logo: webUrl(card.logo),
+    monogram: str(card.monogram, 4),
     phone,
     whatsapp: card.whatsapp === false ? "" : phoneE164(card.whatsapp) || phone,
     email: email(card.email),
     website: webUrl(card.website),
     address: str(card.address, 200),
     mapUrl: webUrl(card.mapUrl),
+    googleReview: webUrl(card.googleReview),
     status: str(card.status, 60),
+    holiday: str(card.holiday, 160),
+    ctaLabel: str(card.ctaLabel, 60),
+    ctaUrl: webUrl(card.ctaUrl),
     socials: CARD_SOCIALS.map((social) => ({
       id: social.id,
       label: social.label,
@@ -127,8 +125,30 @@ export function normalizeCard(input) {
       .map((link) => ({ label: str(link?.label, 40), url: webUrl(link?.url) }))
       .filter((link) => link.label && link.url)
       .slice(0, MAX_LINKS),
-    theme: CARD_THEMES[card.theme] ? card.theme : DEFAULT_CARD_THEME,
+    theme: resolveCardTemplate(card.theme),
   };
+}
+
+/** "Owner · Hair & Bridal · Bandra West" from title / category / address. */
+export function cardRoleLine(card) {
+  const area = (card.address || "").split(",")[0]?.trim() || "";
+  return [card.title, card.category, area].filter(Boolean).join(" · ");
+}
+
+export function cardCtaHref(card) {
+  return card.ctaUrl || card.website || "";
+}
+
+export function cardCtaLabel(card) {
+  return card.ctaLabel || "View our services / menu →";
+}
+
+export function cardMonogram(card) {
+  if (card.monogram) return card.monogram;
+  const source = card.company || card.name || "";
+  const parts = source.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  return source.slice(0, 2).toUpperCase() || "MK";
 }
 
 export function whatsappHref(e164) {

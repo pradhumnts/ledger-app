@@ -2,7 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { Navigation, Phone, UserPlus, X } from "lucide-react";
-import { formatPhone, initials, mapsHref, whatsappHref } from "@/lib/cards";
+import { formatPhone, initials, mapsHref, resolveCardTemplate, whatsappHref } from "@/lib/cards";
+import { PaidCardTemplate } from "@/components/cards/card-templates";
 import { ShareButton } from "@/components/cards/share-button";
 import { WhatsAppIcon } from "@/components/sites/icons";
 
@@ -42,10 +43,18 @@ const CIRCLE =
   "grid size-[52px] place-items-center rounded-full border border-white/15 bg-white/10 text-white";
 
 /**
- * The free MoneyKit card. One design for every business: photo, name, number,
- * and a way to reach them. Paid layouts come later.
+ * Public card page. Free shops get the MoneyKit forest layout; paid template
+ * ids (`salon`, `clinic`, …) render the full-page business-type designs.
  */
 export function BusinessCard({ card, url, vcardHref }) {
+  const template = resolveCardTemplate(card?.theme);
+  if (template !== "moneykit") {
+    return <PaidCardTemplate theme={template} card={card} url={url} vcardHref={vcardHref} />;
+  }
+  return <MoneyKitCard card={card} url={url} vcardHref={vcardHref} />;
+}
+
+function MoneyKitCard({ card, url, vcardHref }) {
   const place = [card.title, card.address].filter(Boolean).join(" · ");
   const directions = mapsHref(card);
   const [ownOpen, setOwnOpen] = useState(false);
