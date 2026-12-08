@@ -7,10 +7,6 @@ import { APP_SITE_URL } from "@/lib/branding";
 
 export const dynamic = "force-dynamic";
 
-export function generateStaticParams() {
-  return listDemoTemplates().map((template) => ({ template }));
-}
-
 export async function generateMetadata({ params }) {
   const { template } = await params;
   const meta = CARD_TEMPLATES[template];

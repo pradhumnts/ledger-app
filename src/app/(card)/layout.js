@@ -1,13 +1,4 @@
-import {
-  Cormorant_Garamond,
-  DM_Sans,
-  DM_Serif_Display,
-  Instrument_Serif,
-  Inter_Tight,
-  Manrope,
-  Playfair_Display,
-  Space_Grotesk,
-} from "next/font/google";
+import { DM_Sans, Instrument_Serif } from "next/font/google";
 import "./card.css";
 
 const sans = DM_Sans({
@@ -23,44 +14,6 @@ const serif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
-const salon = Cormorant_Garamond({
-  variable: "--font-tpl-salon",
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
-});
-
-const clinic = Manrope({
-  variable: "--font-tpl-clinic",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const firm = Playfair_Display({
-  variable: "--font-tpl-firm",
-  subsets: ["latin"],
-  weight: ["500", "600"],
-});
-
-const cafe = DM_Serif_Display({
-  variable: "--font-tpl-cafe",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
-
-const estate = Inter_Tight({
-  variable: "--font-tpl-estate",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const fit = Space_Grotesk({
-  variable: "--font-tpl-fit",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
 export const viewport = {
   width: "device-width",
   initialScale: 1,
@@ -69,20 +22,29 @@ export const viewport = {
 };
 
 export default function CardLayout({ children }) {
-  const fonts = [
-    sans.variable,
-    serif.variable,
-    salon.variable,
-    clinic.variable,
-    firm.variable,
-    cafe.variable,
-    estate.variable,
-    fit.variable,
-  ].join(" ");
-
   return (
     <html lang="en">
-      <body className={`${fonts} font-sans antialiased`}>{children}</body>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Serif+Display:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+        <style>{`
+          :root {
+            --font-tpl-salon: "Cormorant Garamond", Georgia, serif;
+            --font-tpl-clinic: "Manrope", system-ui, sans-serif;
+            --font-tpl-firm: "Playfair Display", Georgia, serif;
+            --font-tpl-cafe: "DM Serif Display", Georgia, serif;
+            --font-tpl-estate: "Inter Tight", system-ui, sans-serif;
+            --font-tpl-fit: "Space Grotesk", system-ui, sans-serif;
+          }
+        `}</style>
+      </head>
+      <body className={`${sans.variable} ${serif.variable} font-sans antialiased`}>
+        {children}
+      </body>
     </html>
   );
 }
