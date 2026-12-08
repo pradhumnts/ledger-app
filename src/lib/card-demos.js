@@ -1,7 +1,10 @@
 import { normalizeCard } from "@/lib/cards";
 import { CARD_TEMPLATE_IDS } from "@/lib/card-templates";
 
+/** Cache-busted same-origin demo assets (served from /public/card-demos). */
 const DEMO = "/card-demos";
+const V = "v=3";
+const img = (name) => `${DEMO}/${name}?${V}`;
 
 /** Demo cards matching design-previews/business-cards.html. */
 export const CARD_DEMO_DATA = {
@@ -29,7 +32,7 @@ export const CARD_DEMO_DATA = {
     address: "14th Road, Bandra West, Mumbai",
     status: "Open now · until 8 PM",
     holiday: "Closed 25 Dec for Christmas. Back 26 Dec.",
-    photo: `${DEMO}/salon-meera.jpg`,
+    photo: img("salon-meera.jpg"),
     socials: { instagram: "studiolumiere", facebook: "studiolumiere", youtube: "studiolumiere" },
   }),
   clinic: normalizeCard({
@@ -46,7 +49,7 @@ export const CARD_DEMO_DATA = {
     address: "100 Ft Road, Indiranagar, Bengaluru",
     status: "Open now · until 7 PM",
     holiday: "Clinic closed 25 Dec. Back 26 Dec.",
-    photo: `${DEMO}/clinic-ananya.jpg`,
+    photo: img("clinic-ananya.jpg"),
     socials: { instagram: "skinandco", youtube: "skinandco", linkedin: "ananyarao" },
   }),
   firm: normalizeCard({
@@ -63,7 +66,7 @@ export const CARD_DEMO_DATA = {
     address: "Nariman Point, Mumbai",
     status: "Closed · opens Mon 10 AM",
     holiday: "Office closed 25 Dec to 1 Jan. Back 2 Jan.",
-    photo: `${DEMO}/ca-vikram.jpg`,
+    photo: img("ca-vikram.jpg"),
     monogram: "M&A",
     socials: { linkedin: "vikrammehta", x: "vikrammehta", youtube: "mehtaassociates" },
   }),
@@ -81,8 +84,8 @@ export const CARD_DEMO_DATA = {
     address: "12th Main, Indiranagar, Bengaluru",
     status: "Open now · until 11 PM",
     holiday: "25 Dec: open 10 AM to 6 PM only.",
-    photo: `${DEMO}/cafe-arjun.jpg`,
-    cover: `${DEMO}/cafe-cover.jpg`,
+    photo: img("cafe-arjun.jpg"),
+    cover: img("cafe-cover.jpg"),
     monogram: "Kh",
     socials: { instagram: "kaapihouse", facebook: "kaapihouse", youtube: "kaapihouse" },
   }),
@@ -100,7 +103,7 @@ export const CARD_DEMO_DATA = {
     address: "Pali Hill, Bandra West, Mumbai",
     status: "Open now · until 7 PM",
     holiday: "Office closed 25 Dec. Back 26 Dec.",
-    photo: `${DEMO}/estate-rohan.jpg`,
+    photo: img("estate-rohan.jpg"),
     socials: { instagram: "kapoorestates", linkedin: "rohankapoor", youtube: "kapoorestates" },
   }),
   fit: normalizeCard({
@@ -117,7 +120,7 @@ export const CARD_DEMO_DATA = {
     address: "DLF Phase 1, Gurugram",
     status: "Open · until 9 PM",
     holiday: "No sessions on 25 Dec. Back 26 Dec.",
-    photo: `${DEMO}/fitness-kabir.jpg`,
+    photo: img("fitness-kabir.jpg"),
     socials: { instagram: "ksperformance", youtube: "ksperformance", x: "ksperformance" },
   }),
 };

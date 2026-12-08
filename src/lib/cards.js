@@ -57,8 +57,13 @@ export function formatPhone(e164) {
 
 /** Adds https:// to bare domains; anything that isn't http(s) is dropped. */
 export function webUrl(value) {
-  const raw = str(value, 300);
+  const raw = str(value, 500);
   if (!raw) return "";
+  // Same-origin media (demo assets under /card-demos/, etc.).
+  if (raw.startsWith("/") && !raw.startsWith("//")) {
+    if (/^\/[\w./-]+\.(jpe?g|png|webp|gif)(\?.*)?$/i.test(raw)) return raw;
+    return "";
+  }
   const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(raw) ? raw : `https://${raw}`;
   try {
     const url = new URL(withScheme);

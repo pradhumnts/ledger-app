@@ -26,6 +26,8 @@ test("websites need a real http(s) host", () => {
   assert.equal(webUrl("moneykitapp.com"), "https://moneykitapp.com/");
   assert.equal(webUrl("javascript:alert(1)"), "");
   assert.equal(webUrl("localhost"), "");
+  assert.equal(webUrl("/card-demos/salon-meera.jpg"), "/card-demos/salon-meera.jpg");
+  assert.equal(webUrl("/card-demos/salon-meera.jpg?v=3"), "/card-demos/salon-meera.jpg?v=3");
 });
 
 test("normalizeCard cleans loose JSON", () => {
