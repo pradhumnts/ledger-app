@@ -40,7 +40,9 @@ test("normalizeCard cleans loose JSON", () => {
   assert.equal(card.name, "Pradyumn Vaishnav");
   assert.equal(card.whatsapp, "+918740074255");
   assert.equal(card.email, "");
-  assert.equal(card.theme, "midnight");
+  assert.equal(card.theme, "moneykit");
+  assert.equal(card.status, "");
+  assert.equal(normalizeCard({ status: "  Open now · until 8 PM  " }).status, "Open now · until 8 PM");
   assert.deepEqual(
     card.socials.map((s) => s.url),
     ["https://www.linkedin.com/in/pradyumn", "https://instagram.com/moneykit"],

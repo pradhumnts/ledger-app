@@ -18,7 +18,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0b1222",
+  themeColor: "#062D1A",
 };
 
 export default function CardLayout({ children }) {

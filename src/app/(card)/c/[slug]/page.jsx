@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { after } from "next/server";
 import { BusinessCard } from "@/components/cards/business-card";
-import { CARD_THEMES, cardTitle } from "@/lib/cards";
+import { cardTitle } from "@/lib/cards";
 import { cardUrl, loadCard, recordCardEvent } from "@/lib/cards-server";
 import { isLinkPreviewBot } from "@/lib/referrals/link-preview";
 
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }) {
 export async function generateViewport({ params }) {
   const { slug } = await params;
   const loaded = await loadCard(slug);
-  return { themeColor: CARD_THEMES[loaded?.card.theme]?.from || CARD_THEMES.midnight.from };
+  return { themeColor: "#062D1A" };
 }
 
 export default async function CardPage({ params }) {

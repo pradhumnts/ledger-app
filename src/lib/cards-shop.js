@@ -1,5 +1,5 @@
 import { randomInt } from "node:crypto";
-import { CARD_SLUG, CARD_THEMES, DEFAULT_CARD_THEME, normalizeCard } from "@/lib/cards";
+import { CARD_SLUG, FREE_CARD_THEME, normalizeCard } from "@/lib/cards";
 import { cardUrl } from "@/lib/cards-server";
 
 const SLUG_ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789";
@@ -52,10 +52,9 @@ export function parseShopCardInput(input = {}, previous = null) {
       : Array.isArray(prev.links)
         ? prev.links
         : [],
-    theme:
-      CARD_THEMES[input.theme] || CARD_THEMES[prev.theme]
-        ? input.theme || prev.theme
-        : DEFAULT_CARD_THEME,
+    // Shop always writes the free MoneyKit theme for now. Paid theme ids stay
+    // in CARD_THEMES for the future picker; ignore them until unlocks exist.
+    theme: FREE_CARD_THEME,
   };
 
   if (input.photoRemove) card.photo = "";

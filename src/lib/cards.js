@@ -5,14 +5,32 @@
 
 export const CARD_SLUG = /^[a-z0-9]{8,32}$/;
 
-/** Kept in step with the admin panel's card form. */
+/**
+ * Card layouts. Free shops always get `moneykit` (forest). Paid themes are
+ * catalogued here for the future shop picker — `/c/SLUG` still renders the
+ * free MoneyKit card until paid unlocks ship.
+ */
+export const FREE_CARD_THEME = "moneykit";
 export const CARD_THEMES = {
-  midnight: { label: "Midnight", from: "#0b1222", to: "#1d2b4f", accent: "#d9b77e", glow: "#4c6fff" },
-  emerald: { label: "Emerald", from: "#04261f", to: "#0f4a3c", accent: "#9fe0bf", glow: "#2fd39a" },
-  plum: { label: "Plum", from: "#1c0f33", to: "#3b2470", accent: "#cdb8ff", glow: "#9a5cff" },
-  graphite: { label: "Graphite", from: "#0d0d0f", to: "#2a2a30", accent: "#f2f2f2", glow: "#7c7c92" },
+  moneykit: {
+    label: "MoneyKit",
+    free: true,
+    from: "#062D1A",
+    to: "#0a3d24",
+    accent: "#c1f07f",
+    glow: "#c1f07f",
+  },
+  // Paid (not selectable in shop yet).
+  midnight: { label: "Midnight", free: false, from: "#0b1222", to: "#1d2b4f", accent: "#d9b77e", glow: "#4c6fff" },
+  emerald: { label: "Emerald", free: false, from: "#04261f", to: "#0f4a3c", accent: "#9fe0bf", glow: "#2fd39a" },
+  plum: { label: "Plum", free: false, from: "#1c0f33", to: "#3b2470", accent: "#cdb8ff", glow: "#9a5cff" },
+  graphite: { label: "Graphite", free: false, from: "#0d0d0f", to: "#2a2a30", accent: "#f2f2f2", glow: "#7c7c92" },
 };
-export const DEFAULT_CARD_THEME = "midnight";
+export const DEFAULT_CARD_THEME = FREE_CARD_THEME;
+
+export function isFreeCardTheme(theme) {
+  return !theme || CARD_THEMES[theme]?.free === true || theme === FREE_CARD_THEME;
+}
 
 export const CARD_SOCIALS = [
   { id: "linkedin", label: "LinkedIn", url: (h) => `https://www.linkedin.com/in/${h}` },
@@ -99,6 +117,7 @@ export function normalizeCard(input) {
     website: webUrl(card.website),
     address: str(card.address, 200),
     mapUrl: webUrl(card.mapUrl),
+    status: str(card.status, 60),
     socials: CARD_SOCIALS.map((social) => ({
       id: social.id,
       label: social.label,

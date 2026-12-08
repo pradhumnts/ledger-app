@@ -47,10 +47,40 @@ body {
     }
   }
 
+  .c-pop-backdrop {
+    animation: c-pop-fade 0.28s ease both;
+  }
+  .c-pop-sheet {
+    transform-origin: 18% 8%;
+    animation: c-pop-sheet 0.52s cubic-bezier(0.16, 1.2, 0.3, 1) both;
+  }
+  .c-pop-backdrop-out {
+    animation: c-pop-fade 0.2s ease reverse both;
+  }
+  .c-pop-sheet-out {
+    transform-origin: 18% 8%;
+    animation: c-pop-sheet 0.2s ease-in reverse both;
+  }
+  @keyframes c-pop-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes c-pop-sheet {
+    from {
+      opacity: 0;
+      transform: translateY(28px) scale(0.86);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .c-in,
     .c-photo-in,
-    .c-drift {
+    .c-drift,
+    .c-pop-backdrop,
+    .c-pop-sheet,
+    .c-pop-backdrop-out,
+    .c-pop-sheet-out {
       animation: none;
     }
   }

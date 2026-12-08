@@ -1,246 +1,261 @@
-import { ArrowUpRight, Globe, Mail, MapPin, Phone, UserPlus } from "lucide-react";
-import {
-  CARD_THEMES,
-  displayUrl,
-  formatPhone,
-  initials,
-  mapsHref,
-  whatsappHref,
-} from "@/lib/cards";
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { Navigation, Phone, UserPlus, X } from "lucide-react";
+import { formatPhone, initials, mapsHref, whatsappHref } from "@/lib/cards";
 import { ShareButton } from "@/components/cards/share-button";
-import {
-  FacebookIcon,
-  InstagramIcon,
-  LinkedInIcon,
-  WhatsAppIcon,
-  XIcon,
-  YouTubeIcon,
-} from "@/components/sites/icons";
-
-const SOCIAL_ICONS = {
-  linkedin: LinkedInIcon,
-  instagram: InstagramIcon,
-  x: XIcon,
-  facebook: FacebookIcon,
-  youtube: YouTubeIcon,
-};
-
-const GRADIENT = "bg-[linear-gradient(140deg,var(--c-from)_15%,var(--c-to))]";
-const TILE = "bg-[#f4f3ef] transition hover:bg-[#ecebe5] active:scale-[0.97]";
+import { WhatsAppIcon } from "@/components/sites/icons";
 
 function external(href) {
   return /^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
 }
 
-function SectionTitle({ children }) {
+/** Forest body, lime band, white ₹. Same mark as the QR code. */
+function MoneyKitMark({ className }) {
   return (
-    <h2 className="text-[11px] font-semibold tracking-[0.22em] text-neutral-400 uppercase">{children}</h2>
+    <svg viewBox="210 200 620 620" className={className} aria-hidden>
+      <path
+        fill="#062D1A"
+        d="M290.19 324.63C269.69 324.63 253.29 341.03 253.29 361.53V731.35C253.29 777.27 290.19 814.17 336.11 814.17H703.47C749.39 814.17 786.29 777.27 786.29 731.35V361.53C786.29 341.03 769.89 324.63 749.39 324.63H290.19Z"
+      />
+      <path
+        fill="#062D1A"
+        d="M359.89 209.83H679.69C706.75 209.83 728.89 231.97 728.89 259.03V291.83C718.23 287.73 706.75 285.27 694.45 285.27H345.13C332.83 285.27 322.17 287.73 311.51 291.83V259.03C311.51 231.97 332.83 209.83 359.89 209.83Z"
+      />
+      <path
+        fill="#C1F07F"
+        stroke="#fff"
+        strokeWidth="16.4"
+        strokeLinejoin="round"
+        d="M336.93 298.39H701.83C729.71 298.39 751.85 320.53 751.85 348.41V392.69C737.91 385.31 722.33 381.21 705.93 381.21H332.83C316.43 381.21 300.85 385.31 286.91 392.69V348.41C286.91 320.53 309.05 298.39 336.93 298.39Z"
+      />
+      <path fill="#fff" d="M448.45 484.53H591.13L577.19 523.07H462.39L448.45 484.53Z" />
+      <path
+        fill="#fff"
+        d="M476.33 536.19H573.09V551.77L523.07 564.07C516.51 565.71 514.87 571.45 519.79 577.19L573.91 637.05H541.93L476.33 591.13V536.19Z"
+      />
+    </svg>
   );
 }
 
-/** A digital business card. `vcardHref` downloads the contact. */
+const CIRCLE =
+  "grid size-[52px] place-items-center rounded-full border border-white/15 bg-white/10 text-white";
+
+/**
+ * The free MoneyKit card. One design for every business: photo, name, number,
+ * and a way to reach them. Paid layouts come later.
+ */
 export function BusinessCard({ card, url, vcardHref }) {
-  const theme = CARD_THEMES[card.theme];
-  const style = {
-    "--c-from": theme.from,
-    "--c-to": theme.to,
-    "--c-accent": theme.accent,
-    "--c-glow": theme.glow,
-  };
-
+  const place = [card.title, card.address].filter(Boolean).join(" · ");
+  const directions = mapsHref(card);
+  const [ownOpen, setOwnOpen] = useState(false);
   const actions = [
-    card.phone && { href: `tel:${card.phone}`, label: "Call", Icon: Phone },
-    card.whatsapp && { href: whatsappHref(card.whatsapp), label: "WhatsApp", Icon: WhatsAppIcon },
-    card.email && { href: `mailto:${card.email}`, label: "Email", Icon: Mail },
-    card.website && { href: card.website, label: "Website", Icon: Globe },
+    card.whatsapp && { href: whatsappHref(card.whatsapp), label: "WhatsApp", icon: "whatsapp" },
+    card.phone && { href: `tel:${card.phone}`, label: "Call", icon: "call" },
+    directions && { href: directions, label: "Directions", icon: "directions" },
   ].filter(Boolean);
-
-  const details = [
-    card.phone && { href: `tel:${card.phone}`, label: "Mobile", value: formatPhone(card.phone), Icon: Phone },
-    card.email && { href: `mailto:${card.email}`, label: "Email", value: card.email, Icon: Mail },
-    card.website && { href: card.website, label: "Website", value: displayUrl(card.website), Icon: Globe },
-    card.address && { href: mapsHref(card), label: "Address", value: card.address, Icon: MapPin },
-  ].filter(Boolean);
-
-  let step = 3;
-  const next = () => ({ "--i": step++ });
 
   return (
-    <div style={style} className="min-h-dvh bg-[#e9e8e3] sm:py-12">
-      <div
-        aria-hidden
-        className={`pointer-events-none fixed inset-x-0 top-0 hidden h-80 opacity-[0.12] blur-3xl sm:block ${GRADIENT}`}
-      />
-      <article className="relative mx-auto flex min-h-dvh max-w-[440px] flex-col overflow-clip bg-white sm:min-h-0 sm:rounded-[2.25rem] sm:shadow-[0_50px_100px_-45px_rgba(12,18,34,0.55)] sm:ring-1 sm:ring-black/[0.04]">
-        <header className={`relative h-52 overflow-hidden text-white ${GRADIENT}`}>
-          <div
-            aria-hidden
-            className="c-drift absolute -top-28 -right-24 size-80 rounded-full bg-[var(--c-glow)] opacity-40 blur-3xl"
-          />
-          <div aria-hidden className="absolute -bottom-36 -left-20 size-80 rounded-full border border-white/10" />
-          <div aria-hidden className="absolute -bottom-48 -left-32 size-[26rem] rounded-full border border-white/[0.06]" />
-          <div className="relative flex items-center px-6 pt-[max(1.5rem,env(safe-area-inset-top))]">
-            {card.logo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={card.logo} alt={card.company} className="h-7 w-auto max-w-[150px] object-contain" />
-            ) : card.company ? (
-              <span className="text-[12px] font-semibold tracking-[0.24em] text-white/80 uppercase">
-                {card.company}
-              </span>
-            ) : null}
-          </div>
-        </header>
-
-        <div className="relative -mt-[4.75rem] px-6">
-          <div
-            className={`c-photo-in relative size-36 overflow-hidden rounded-[2rem] shadow-[0_26px_50px_-22px_rgba(10,15,30,0.6)] ring-[5px] ring-white ${GRADIENT}`}
+    <div className="min-h-dvh bg-[#062D1A] sm:bg-[#ebe9e3] sm:py-10">
+      <article className="mx-auto flex min-h-dvh max-w-[440px] flex-col bg-[#062D1A] text-[#f4f7f2] sm:min-h-[790px] sm:overflow-hidden sm:rounded-[2.75rem] sm:shadow-[0_50px_90px_-40px_rgba(6,20,12,0.55)]">
+        <div className="relative h-[42vh] min-h-60 max-h-80 shrink-0 bg-[#0a3d24] sm:h-72">
+          {card.photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={card.photo} alt="" className="size-full object-cover object-[center_18%]" />
+          ) : (
+            <span className="c-serif grid size-full place-items-center text-7xl text-[#c1f07f]/80">
+              {initials(card.name || card.company)}
+            </span>
+          )}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#062D1A] to-transparent" />
+          <button
+            type="button"
+            onClick={() => setOwnOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={ownOpen}
+            aria-label="Get your own business card"
+            className="absolute top-[max(1.15rem,env(safe-area-inset-top))] left-5 grid size-11 place-items-center rounded-[14px] bg-white shadow-[0_8px_20px_rgba(0,0,0,0.25)] transition active:scale-95"
           >
-            {card.photo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={card.photo} alt={card.name} className="size-full object-cover" />
-            ) : (
-              <span className="c-serif grid size-full place-items-center text-[3.25rem] text-[var(--c-accent)]">
-                {initials(card.name)}
-              </span>
-            )}
-          </div>
+            <MoneyKitMark className="size-7" />
+          </button>
         </div>
 
-        <div className="px-6 pt-5">
-          <h1 className="c-in c-serif text-[2.65rem] leading-[1.02] tracking-[-0.01em] text-[#0e1116]">
-            {card.name || card.company}
+        <div className="flex flex-1 flex-col px-6 pt-1 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+          {card.company ? (
+            <p className="text-[12px] font-bold tracking-[0.22em] text-[#c1f07f] uppercase">{card.company}</p>
+          ) : null}
+          <h1 className="c-serif mt-2 text-[2.5rem] leading-none tracking-[-0.03em]">
+            {card.name || card.company || "Your name"}
           </h1>
-          {card.title || card.company ? (
-            <p className="c-in mt-2.5 text-[15px] text-neutral-500" style={{ "--i": 1 }}>
-              {card.title}
-              {card.title && card.company ? <span className="mx-2 text-neutral-300">/</span> : null}
-              {card.company ? <span className="font-medium text-neutral-900">{card.company}</span> : null}
+          {place ? <p className="mt-2 text-[15px] leading-snug text-white/60">{place}</p> : null}
+          {card.status ? (
+            <p className="mt-3.5 inline-flex w-fit items-center gap-2 rounded-full bg-[#c1f07f]/15 px-3 py-1.5 text-[12.5px] font-semibold text-[#c1f07f]">
+              <span className="size-1.5 rounded-full bg-current" />
+              {card.status}
             </p>
           ) : null}
-          {card.headline ? (
-            <p className="c-in mt-4 text-[15px] leading-relaxed text-neutral-600" style={{ "--i": 2 }}>
-              {card.headline}
-            </p>
-          ) : null}
-        </div>
 
-        {actions.length ? (
-          <nav
-            aria-label="Quick actions"
-            className="c-in mt-7 grid gap-2.5 px-6"
-            style={{ gridTemplateColumns: `repeat(${actions.length}, minmax(0, 1fr))`, ...next() }}
-          >
-            {actions.map(({ href, label, Icon }) => (
-              <a
-                key={label}
-                href={href}
-                {...external(href)}
-                className={`flex flex-col items-center gap-2 rounded-2xl py-3.5 text-[12px] font-medium text-neutral-700 ${TILE}`}
-              >
-                <span className={`grid size-10 place-items-center rounded-full text-[var(--c-accent)] ${GRADIENT}`}>
-                  <Icon className="size-[18px]" />
-                </span>
-                {label}
+          {card.phone ? (
+            <div className="mt-auto pt-8">
+              <p className="text-[12px] font-semibold tracking-[0.16em] text-white/45 uppercase">Mobile</p>
+              <a href={`tel:${card.phone}`} className="mt-1 block text-[1.85rem] font-semibold tracking-[-0.03em] tabular-nums">
+                {formatPhone(card.phone)}
               </a>
-            ))}
-          </nav>
-        ) : null}
-
-        {details.length ? (
-          <section className="c-in mt-9 px-6" style={next()}>
-            <SectionTitle>Contact</SectionTitle>
-            <ul className="mt-3 divide-y divide-black/[0.06] overflow-hidden rounded-3xl ring-1 ring-black/[0.07]">
-              {details.map(({ href, label, value, Icon }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    {...external(href)}
-                    className="flex items-center gap-4 px-4 py-3.5 transition hover:bg-black/[0.02]"
-                  >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f4f3ef] text-[var(--c-to)]">
-                      <Icon className="size-[18px]" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[12px] text-neutral-400">{label}</span>
-                      <span className="block text-[15px] font-medium text-neutral-900 [overflow-wrap:anywhere]">
-                        {value}
-                      </span>
-                    </span>
-                    <ArrowUpRight className="size-4 shrink-0 text-neutral-300" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-
-        {card.bio ? (
-          <section className="c-in mt-9 px-6" style={next()}>
-            <SectionTitle>About</SectionTitle>
-            <p className="mt-3 text-[15px] leading-[1.75] whitespace-pre-line text-neutral-600">{card.bio}</p>
-          </section>
-        ) : null}
-
-        {card.socials.length ? (
-          <section className="c-in mt-9 px-6" style={next()}>
-            <SectionTitle>Social</SectionTitle>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {card.socials.map(({ id, label, url: href }) => {
-                const Icon = SOCIAL_ICONS[id];
-                return (
-                  <a
-                    key={id}
-                    href={href}
-                    {...external(href)}
-                    className={`inline-flex h-11 items-center gap-2 rounded-full pr-4 pl-3.5 text-[14px] font-medium text-neutral-800 ${TILE}`}
-                  >
-                    <Icon className="size-[18px]" />
-                    {label}
-                  </a>
-                );
-              })}
             </div>
-          </section>
-        ) : null}
+          ) : (
+            <div className="mt-auto" />
+          )}
 
-        {card.links.length ? (
-          <section className="c-in mt-9 px-6" style={next()}>
-            <SectionTitle>Links</SectionTitle>
-            <ul className="mt-3 space-y-2">
-              {card.links.map((link) => (
-                <li key={link.url}>
-                  <a
-                    href={link.url}
-                    {...external(link.url)}
-                    className={`flex items-center justify-between gap-4 rounded-2xl px-5 py-4 text-[15px] font-medium text-neutral-900 ${TILE}`}
-                  >
-                    {link.label}
-                    <ArrowUpRight className="size-4 shrink-0 text-neutral-400" />
-                  </a>
-                </li>
+          {actions.length ? (
+            <nav
+              aria-label="Reach them"
+              className="mt-5 grid gap-2"
+              style={{ gridTemplateColumns: `repeat(${actions.length}, minmax(0, 1fr))` }}
+            >
+              {actions.map((action) => (
+                <a
+                  key={action.label}
+                  href={action.href}
+                  {...external(action.href)}
+                  className="flex flex-col items-center gap-1.5 text-[11.5px] font-medium text-white/75"
+                >
+                  <span className={CIRCLE}>
+                    {action.icon === "whatsapp" ? (
+                      <WhatsAppIcon className="size-[22px] text-[#25D366]" />
+                    ) : action.icon === "call" ? (
+                      <Phone className="size-[18px]" strokeWidth={1.75} />
+                    ) : (
+                      <Navigation className="size-[18px]" strokeWidth={1.75} />
+                    )}
+                  </span>
+                  {action.label}
+                </a>
               ))}
-            </ul>
-          </section>
-        ) : null}
+            </nav>
+          ) : null}
 
-        <div className="flex-1" />
-        <div className="sticky bottom-0 z-10 mt-10 bg-[linear-gradient(to_top,white_65%,transparent)] px-5 pt-8 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-          <div className="flex gap-2.5">
+          <div className="mt-4 flex gap-2">
             <a
               href={vcardHref}
-              className={`flex h-14 flex-1 items-center justify-center gap-2.5 rounded-full text-[15px] font-semibold text-white shadow-[0_20px_40px_-16px_rgba(10,15,30,0.65)] transition active:scale-[0.98] ${GRADIENT}`}
+              className="flex h-14 flex-1 items-center justify-center gap-2.5 rounded-full bg-[#c1f07f] text-[16px] font-bold text-[#062D1A] transition active:scale-[0.98]"
             >
-              <UserPlus className="size-5 text-[var(--c-accent)]" />
+              <UserPlus className="size-5" strokeWidth={2} />
               Save contact
             </a>
             <ShareButton
               url={url}
               title={card.name}
-              className={`grid size-14 shrink-0 place-items-center rounded-full text-neutral-800 ${TILE}`}
+              className="grid size-14 shrink-0 place-items-center rounded-full border border-white/15 bg-white/10 text-white"
             />
           </div>
+          <p className="mt-3 text-center text-[12px] text-white/40">A MoneyKit card</p>
         </div>
       </article>
+      {ownOpen ? <OwnCardDialog onClose={() => setOwnOpen(false)} /> : null}
+    </div>
+  );
+}
+
+/** White sheet that opens from the MoneyKit mark. Same job as Linktree's logo popup, in the app's own look. */
+function OwnCardDialog({ onClose }) {
+  const titleId = useId();
+  const closeRef = useRef(null);
+  const closing = useRef(false);
+  const [leaving, setLeaving] = useState(false);
+
+  const close = () => {
+    if (closing.current) return;
+    closing.current = true;
+    setLeaving(true);
+    window.setTimeout(onClose, 200);
+  };
+
+  useEffect(() => {
+    const previous = document.activeElement;
+    closeRef.current?.focus();
+    const onKey = (event) => {
+      if (event.key === "Escape") close();
+    };
+    document.addEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+      if (previous instanceof HTMLElement) previous.focus();
+    };
+    // Close once, when the sheet mounts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center p-3 sm:p-6">
+      <div
+        className={`absolute inset-0 bg-[#062D1A]/55 ${leaving ? "c-pop-backdrop-out" : "c-pop-backdrop"}`}
+        onClick={close}
+      />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className={`relative max-h-[calc(100dvh-1.5rem)] w-full max-w-[400px] overflow-y-auto rounded-[28px] bg-white px-5 pt-4 pb-5 text-[#141816] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.4)] ${leaving ? "c-pop-sheet-out" : "c-pop-sheet"}`}
+      >
+        <div className="flex items-center justify-between">
+          <span className="grid size-11 place-items-center rounded-[14px] bg-[#f4f6f3]">
+            <MoneyKitMark className="size-7" />
+          </span>
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={close}
+            aria-label="Close"
+            className="grid size-9 place-items-center rounded-full bg-[#f2f3f1] text-[#141816] transition active:scale-95"
+          >
+            <X className="size-[18px]" strokeWidth={2.25} />
+          </button>
+        </div>
+
+        <h2 id={titleId} className="mt-4 text-[1.85rem] leading-[1.05] font-semibold tracking-[-0.03em]">
+          Get your own business card.
+        </h2>
+        <p className="mt-2 text-[15px] leading-snug text-[#5e6762]">
+          One link your customers tap to save your number, call you, or message you on WhatsApp.
+        </p>
+
+        <CardOffer />
+
+        <a
+          href="/get/card"
+          className="mt-5 flex h-[52px] items-center justify-center rounded-full bg-[#C1F07F] text-[16px] font-semibold text-[#062D1A] transition active:scale-[0.98]"
+        >
+          Get your card
+        </a>
+        <a href="/" className="mt-3 block text-center text-[14px] font-medium text-[#5e6762]">
+          Learn about MoneyKit
+        </a>
+      </div>
+    </div>
+  );
+}
+
+/** The free card, shown big enough to read. Not a sticker with initials. */
+function CardOffer() {
+  return (
+    <div aria-hidden className="mt-4 overflow-hidden rounded-[22px] bg-[#062D1A] text-white shadow-[0_18px_40px_-28px_rgba(6,20,12,0.7)]">
+      <div className="relative h-[4.5rem] bg-[linear-gradient(165deg,#1c6840_0%,#062D1A_72%)]">
+        <span className="absolute top-3 left-3 grid size-7 place-items-center rounded-[8px] bg-white shadow-[0_6px_14px_rgba(0,0,0,0.18)]">
+          <MoneyKitMark className="size-[18px]" />
+        </span>
+      </div>
+      <div className="px-4 pt-3 pb-4">
+        <p className="text-[10px] font-bold tracking-[0.18em] text-[#c1f07f] uppercase">Your shop</p>
+        <p className="c-serif mt-1 text-[1.7rem] leading-none tracking-[-0.02em]">Your name</p>
+        <p className="mt-1.5 text-[13px] text-white/55">What you do · your area</p>
+        <div className="mt-3.5 flex h-10 items-center justify-center gap-2 rounded-full bg-[#c1f07f] text-[14px] font-bold text-[#062D1A]">
+          <UserPlus className="size-4" strokeWidth={2.25} />
+          Save contact
+        </div>
+      </div>
     </div>
   );
 }
