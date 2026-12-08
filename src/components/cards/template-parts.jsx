@@ -10,7 +10,22 @@ import {
   whatsappHref,
 } from "@/lib/cards";
 import { ShareButton } from "@/components/cards/share-button";
-import { WhatsAppIcon } from "@/components/sites/icons";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  WhatsAppIcon,
+  XIcon,
+  YouTubeIcon,
+} from "@/components/sites/icons";
+
+const SOCIAL_ICONS = {
+  instagram: InstagramIcon,
+  facebook: FacebookIcon,
+  youtube: YouTubeIcon,
+  linkedin: LinkedInIcon,
+  x: XIcon,
+};
 
 function external(href) {
   return /^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
@@ -178,11 +193,15 @@ export function SocialBlock({ card }) {
     <div>
       <div className="tpl-label">Social</div>
       <div className="tpl-socials">
-        {card.socials.map((social) => (
-          <a key={social.id} href={social.url} {...external(social.url)}>
-            {social.label}
-          </a>
-        ))}
+        {card.socials.map((social) => {
+          const Icon = SOCIAL_ICONS[social.id];
+          return (
+            <a key={social.id} href={social.url} {...external(social.url)}>
+              {Icon ? <Icon className="size-4" /> : null}
+              {social.label}
+            </a>
+          );
+        })}
       </div>
     </div>
   );
