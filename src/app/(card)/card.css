@@ -133,8 +133,9 @@ body {
 .tpl-holiday b { color: var(--tpl-ink); font-weight: 600; margin-right: 4px; }
 .tpl-holiday svg { color: var(--tpl-accent); margin-top: 1px; }
 
-.tpl-quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tpl-quick { display: flex; width: 100%; gap: 8px; }
 .tpl-quick a {
+  flex: 1 1 0; min-width: 0;
   display: flex; flex-direction: column; align-items: center; gap: 8px;
   font-size: 11.5px; font-weight: 500; color: var(--tpl-muted); text-align: center; line-height: 1.25;
 }
