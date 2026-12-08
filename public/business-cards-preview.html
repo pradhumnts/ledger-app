@@ -165,6 +165,72 @@
   .fit .body { padding-top: 20px; }
   .fit .primary { font-size: 15px; }
 
+  /* ═════════ 7 · GLAM ═════════ */
+  .glam { --bg:#140d11; --ink:#f7e9df; --muted:#b79a8d; --accent:#e8b4a0; --surface:#22171c; --line:#3a2a30; --head:"Playfair Display", serif; --r:22px; --primary:#e8b4a0; --primary-ink:#1a0f14; --save:#f7e9df; --save-ink:#1a0f14; }
+  .glam .hero { height: 220px; position: relative; overflow: hidden; background: #2a1a20; }
+  .glam .hero img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.72); }
+  .glam .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(20,13,17,.25), rgba(20,13,17,.15) 40%, #140d11); }
+  .glam .hero-top { position:absolute; top:58px; left:20px; right:20px; z-index:2; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .glam .tag { font-size:11px; letter-spacing:.22em; text-transform:uppercase; font-weight:600; color:#f0d2c4; }
+  .glam .status { background:rgba(232,180,160,.16); color:#f0d2c4; }
+  .glam .mirror { width:168px; height:168px; margin:-78px auto 0; border-radius:50%; padding:7px; background:linear-gradient(145deg,#f0d2c4,#8a5a4a 45%,#f0d2c4); position:relative; z-index:3; }
+  .glam .mirror img { width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:center 20%; }
+  .glam .ident { padding:18px 24px 0; text-align:center; }
+  .glam .name { font-family:"Playfair Display", serif; font-style:italic; font-weight:500; font-size:46px; line-height:1; }
+  .glam .studio { margin-top:8px; font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:#e8b4a0; font-weight:600; }
+
+  /* ═════════ 8 · SPA ═════════ */
+  .spa { --bg:#eef3ef; --ink:#1d3228; --muted:#6c8477; --accent:#3f6b57; --surface:#fff; --line:#d7e3db; --head:"Fraunces", serif; --r:24px; --primary:#3f6b57; --primary-ink:#fff; --save:#1d3228; --save-ink:#eef3ef; }
+  .spa .cover { height:210px; overflow:hidden; background:#c9d8cf; }
+  .spa .cover img { width:100%; height:100%; object-fit:cover; }
+  .spa .sheet { margin:-48px 16px 0; position:relative; z-index:2; background:rgba(255,255,255,.92); border:1px solid #d7e3db; border-radius:30px; padding:54px 22px 22px; text-align:center; }
+  .spa .avatar { position:absolute; left:50%; top:-36px; transform:translateX(-50%); width:72px; height:72px; border-radius:50%; overflow:hidden; border:4px solid #eef3ef; }
+  .spa .avatar img { width:100%; height:100%; object-fit:cover; }
+  .spa .word { font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:#3f6b57; font-weight:600; font-family:"DM Sans", sans-serif; }
+  .spa .name { margin-top:8px; font-weight:500; font-size:36px; letter-spacing:-.02em; }
+  .spa .body, .spa .role, .spa .headline, .spa .label, .spa .about, .spa .quick, .spa .rows, .spa .primary, .spa .socials, .spa .save { font-family:"DM Sans", sans-serif; }
+  .spa .status-wrap { display:flex; justify-content:center; margin-top:12px; }
+  .spa .body { padding:18px 16px 0; }
+
+  /* ═════════ 9 · BOUTIQUE ═════════ */
+  .boutique { --bg:#f7f4ef; --ink:#161616; --muted:#6f6a63; --accent:#161616; --surface:#fff; --line:#e4dfd7; --head:"Inter Tight", sans-serif; --r:4px; --primary:#161616; --primary-ink:#f7f4ef; --save:#161616; --save-ink:#fff; }
+  .boutique .frame { margin:54px 18px 0; display:grid; grid-template-columns:34px 1fr; gap:10px; }
+  .boutique .rail { writing-mode:vertical-rl; transform:rotate(180deg); display:grid; place-items:center; border:1px solid #161616; font-size:11px; letter-spacing:.28em; font-weight:700; padding:12px 0; }
+  .boutique .photo { height:340px; overflow:hidden; border:1px solid #161616; background:#ddd8d0; }
+  .boutique .photo img { width:100%; height:100%; object-fit:cover; object-position:center 15%; }
+  .boutique .ident { padding:22px 22px 0; }
+  .boutique .kicker { font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; color:#8a847c; }
+  .boutique .name { margin-top:8px; font-size:40px; font-weight:700; letter-spacing:-.045em; line-height:.98; }
+  .boutique .primary, .boutique .save, .boutique .share { border-radius:4px; }
+
+  /* ═════════ 10 · JEWEL ═════════ */
+  .jewel { --bg:#0c1220; --ink:#f3ebdc; --muted:#9a917f; --accent:#d4b56a; --surface:#151c2c; --line:#273147; --head:"Playfair Display", serif; --r:18px; --primary:transparent; --primary-ink:#d4b56a; --save:#d4b56a; --save-ink:#17120a; }
+  .jewel .top { padding:62px 22px 0; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .jewel .crest { display:flex; align-items:center; gap:12px; }
+  .jewel .crest span { width:42px; height:42px; border-radius:50%; border:1px solid #d4b56a; display:grid; place-items:center; color:#d4b56a; font-family:"Playfair Display", serif; font-size:13px; }
+  .jewel .crest b { font-size:11px; letter-spacing:.28em; text-transform:uppercase; }
+  .jewel .status { background:rgba(212,181,106,.14); color:#d4b56a; }
+  .jewel .stage { margin:28px auto 0; width:236px; height:300px; position:relative; }
+  .jewel .ring { position:absolute; inset:10px -14px -14px 10px; border:1px solid rgba(212,181,106,.4); border-radius:999px 999px 40px 40px; }
+  .jewel .oval { position:absolute; inset:0; border-radius:999px 999px 36px 36px; overflow:hidden; background:#1a2234; }
+  .jewel .oval img { width:100%; height:100%; object-fit:cover; object-position:center 18%; }
+  .jewel .ident { padding:28px 24px 0; text-align:center; }
+  .jewel .name { font-family:"Playfair Display", serif; font-weight:500; font-size:40px; letter-spacing:-.015em; }
+  .jewel .body { padding:20px 22px 0; }
+  .jewel .primary { border:1px solid #d4b56a; }
+
+  /* ═════════ 11 · SHOP ═════════ */
+  .shop { --bg:#eef1f6; --ink:#152033; --muted:#667388; --accent:#2f5bff; --surface:#fff; --line:#d9e0ea; --head:"Manrope", sans-serif; --r:18px; --primary:#2f5bff; --primary-ink:#fff; --save:#152033; --save-ink:#fff; }
+  .shop .band { margin:54px 16px 0; padding:16px; border-radius:24px; background:linear-gradient(135deg,#203057,#152033); color:#eef1f6; display:flex; align-items:center; gap:14px; }
+  .shop .badge { width:52px; height:52px; border-radius:16px; background:#2f5bff; display:grid; place-items:center; font-weight:800; font-size:16px; }
+  .shop .store { font-size:17px; font-weight:800; letter-spacing:-.02em; }
+  .shop .cat { margin-top:2px; font-size:12.5px; opacity:.72; }
+  .shop .card { margin:14px 16px 0; padding:16px; border-radius:24px; background:#fff; border:1px solid #d9e0ea; display:flex; align-items:center; gap:14px; }
+  .shop .card img { width:72px; height:72px; border-radius:20px; object-fit:cover; }
+  .shop .name { font-size:24px; font-weight:800; letter-spacing:-.03em; line-height:1.1; }
+  .shop .ident { padding:16px 22px 0; }
+  .shop .body { padding:14px 16px 0; }
+
   .quick span.wa svg { width: 22px; height: 22px; display: block; color: #25D366; }
 </style>
 </head>
@@ -185,7 +251,7 @@
       <div class="phone"><div class="screen salon">
         <div class="top">
           <div class="word">Studio Lumière</div>
-          <div class="arch"><img src="/card-demos/salon-meera.jpg?v=3" alt="" /></div>
+          <div class="arch"><img src="/card-demos/salon-meera.jpg?v=4" alt="" /></div>
           <h2 class="name">Meera Kapoor</h2>
           <p class="role">Owner · Hair &amp; Bridal · Bandra West, Mumbai</p>
           <p class="headline">Colour, cuts and bridal styling, booked by appointment.</p>
@@ -239,7 +305,7 @@
         </div>
         <div class="profile">
           <div class="who">
-            <img src="/card-demos/clinic-ananya.jpg?v=3" alt="" />
+            <img src="/card-demos/clinic-ananya.jpg?v=4" alt="" />
             <div>
               <h2 class="name">Dr. Ananya Rao</h2>
               <p class="role">Dermatologist · Indiranagar, Bengaluru</p>
@@ -297,7 +363,7 @@
         </div>
         <div class="portrait">
           <div class="frame"></div>
-          <div class="img"><img src="/card-demos/ca-vikram.jpg?v=3" alt="" /></div>
+          <div class="img"><img src="/card-demos/ca-vikram.jpg?v=4" alt="" /></div>
         </div>
         <div class="ident">
           <h2 class="name">Vikram Mehta</h2>
@@ -348,7 +414,7 @@
     <!-- 4 · CAFÉ -->
     <div class="item">
       <div class="phone"><div class="screen cafe">
-        <div class="cover"><img src="/card-demos/cafe-cover.jpg?v=3" alt="" /></div>
+        <div class="cover"><img src="/card-demos/cafe-cover.jpg?v=4" alt="" /></div>
         <div class="badge">Kh</div>
         <div class="ident">
           <h2 class="name">Kaapi House</h2>
@@ -357,7 +423,7 @@
           <div class="status-wrap"><span class="status"><span class="dot"></span>Open now · until 11 PM</span></div>
         </div>
         <div class="owner">
-          <img src="/card-demos/cafe-arjun.jpg?v=3" alt="" />
+          <img src="/card-demos/cafe-arjun.jpg?v=4" alt="" />
           <div><b>Arjun Nair</b><small>Owner</small></div>
         </div>
         <div class="body">
@@ -404,7 +470,7 @@
     <div class="item">
       <div class="phone"><div class="screen estate">
         <div class="hero">
-          <img src="/card-demos/estate-rohan.jpg?v=3" alt="" />
+          <img src="/card-demos/estate-rohan.jpg?v=4" alt="" />
           <div class="hero-top"><span class="firm-name">KAPOOR ESTATES</span></div>
         </div>
         <div class="ident">
@@ -457,7 +523,7 @@
     <div class="item">
       <div class="phone"><div class="screen fit">
         <div class="hero">
-          <img src="/card-demos/fitness-kabir.jpg?v=3" alt="" />
+          <img src="/card-demos/fitness-kabir.jpg?v=4" alt="" />
           <div class="hero-top">
             <div class="logo"><i></i>KS PERFORMANCE</div>
             <span class="status"><span class="dot"></span>Open · until 9 PM</span>

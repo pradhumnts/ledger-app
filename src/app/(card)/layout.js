@@ -28,7 +28,7 @@ export default function CardLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Serif+Display:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter+Tight:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
         <style>{`
@@ -39,6 +39,11 @@ export default function CardLayout({ children }) {
             --font-tpl-cafe: "DM Serif Display", Georgia, serif;
             --font-tpl-estate: "Inter Tight", system-ui, sans-serif;
             --font-tpl-fit: "Space Grotesk", system-ui, sans-serif;
+            --font-tpl-glam: "Playfair Display", Georgia, serif;
+            --font-tpl-spa: "Fraunces", Georgia, serif;
+            --font-tpl-boutique: "Inter Tight", system-ui, sans-serif;
+            --font-tpl-jewel: "Playfair Display", Georgia, serif;
+            --font-tpl-shop: "Manrope", system-ui, sans-serif;
           }
         `}</style>
       </head>

@@ -200,6 +200,156 @@ export function FitTemplate({ card, url, vcardHref }) {
   );
 }
 
+export function GlamTemplate({ card, url, vcardHref }) {
+  const role = cardRoleLine(card);
+  return (
+    <div className="tpl tpl-glam">
+      <div className="tpl-glam-hero">
+        <Photo
+          src={card.cover || card.photo}
+          alt={card.company}
+          className="size-full object-cover"
+        />
+        <div className="tpl-glam-veil" />
+        <div className="tpl-glam-top">
+          <span className="tpl-glam-tag">{card.category || "Makeup"}</span>
+          <StatusPill status={card.status} />
+        </div>
+      </div>
+      <div className="tpl-glam-mirror">
+        <Photo src={card.photo} alt={card.name} className="size-full object-cover object-[center_20%]" />
+      </div>
+      <div className="tpl-glam-ident">
+        <h1 className="tpl-glam-name">{card.name || card.company}</h1>
+        {card.company ? <p className="tpl-glam-studio">{card.company}</p> : null}
+        {role ? <p className="tpl-role">{role}</p> : null}
+        {card.headline ? <p className="tpl-headline">{card.headline}</p> : null}
+      </div>
+      <TemplateBody card={card} url={url} vcardHref={vcardHref} />
+    </div>
+  );
+}
+
+export function SpaTemplate({ card, url, vcardHref }) {
+  const role = cardRoleLine(card);
+  return (
+    <div className="tpl tpl-spa">
+      <div className="tpl-spa-cover">
+        <Photo
+          src={card.cover || card.photo}
+          alt={card.company}
+          className="size-full object-cover"
+        />
+      </div>
+      <div className="tpl-spa-sheet">
+        <div className="tpl-spa-avatar">
+          <Photo
+            src={card.photo}
+            alt={card.name}
+            className="size-full object-cover"
+          />
+        </div>
+        <p className="tpl-spa-word">{card.company || "Spa"}</p>
+        <h1 className="tpl-spa-name">{card.name || card.company}</h1>
+        {role ? <p className="tpl-role">{role}</p> : null}
+        {card.headline ? <p className="tpl-headline">{card.headline}</p> : null}
+        <div className="tpl-status-wrap">
+          <StatusPill status={card.status} />
+        </div>
+      </div>
+      <TemplateBody card={card} url={url} vcardHref={vcardHref} />
+    </div>
+  );
+}
+
+export function BoutiqueTemplate({ card, url, vcardHref }) {
+  const role = cardRoleLine(card);
+  return (
+    <div className="tpl tpl-boutique">
+      <div className="tpl-boutique-frame">
+        <div className="tpl-boutique-rail">
+          <span>{(card.company || "Boutique").toUpperCase()}</span>
+        </div>
+        <div className="tpl-boutique-photo">
+          <Photo src={card.photo} alt={card.name} className="size-full object-cover object-[center_15%]" />
+        </div>
+      </div>
+      <div className="tpl-boutique-ident">
+        <p className="tpl-boutique-kicker">{card.category || "Fashion"}</p>
+        <h1 className="tpl-boutique-name">{card.name || card.company}</h1>
+        {role ? <p className="tpl-role">{role}</p> : null}
+        {card.headline ? <p className="tpl-headline">{card.headline}</p> : null}
+        <div className="tpl-status-wrap">
+          <StatusPill status={card.status} />
+        </div>
+      </div>
+      <TemplateBody card={card} url={url} vcardHref={vcardHref} />
+    </div>
+  );
+}
+
+export function JewelTemplate({ card, url, vcardHref }) {
+  const role = cardRoleLine(card);
+  const mono = cardMonogram(card);
+  return (
+    <div className="tpl tpl-jewel">
+      <div className="tpl-jewel-top">
+        <div className="tpl-jewel-crest">
+          <span>{mono.slice(0, 2)}</span>
+          <b>{card.company || "Jewels"}</b>
+        </div>
+        <StatusPill status={card.status} />
+      </div>
+      <div className="tpl-jewel-stage">
+        <div className="tpl-jewel-ring" />
+        <div className="tpl-jewel-oval">
+          <Photo src={card.photo} alt={card.name} className="size-full object-cover object-[center_18%]" />
+        </div>
+      </div>
+      <div className="tpl-jewel-ident">
+        <h1 className="tpl-jewel-name">{card.name || card.company}</h1>
+        {role ? <p className="tpl-role">{role}</p> : null}
+        {card.headline ? <p className="tpl-headline">{card.headline}</p> : null}
+      </div>
+      <TemplateBody card={card} url={url} vcardHref={vcardHref} />
+    </div>
+  );
+}
+
+export function ShopTemplate({ card, url, vcardHref }) {
+  const role = cardRoleLine(card);
+  const mono = cardMonogram(card);
+  return (
+    <div className="tpl tpl-shop">
+      <div className="tpl-shop-band">
+        <div className="tpl-shop-badge">{mono.slice(0, 2)}</div>
+        <div>
+          <p className="tpl-shop-store">{card.company || "Shop"}</p>
+          <p className="tpl-shop-cat">{card.category || "Local business"}</p>
+        </div>
+      </div>
+      <div className="tpl-shop-card">
+        <Photo
+          src={card.photo}
+          alt={card.name}
+          className="size-[72px] shrink-0 rounded-[20px] object-cover"
+        />
+        <div>
+          <h1 className="tpl-shop-name">{card.name || card.company}</h1>
+          {role ? <p className="tpl-role">{role}</p> : null}
+        </div>
+      </div>
+      <div className="tpl-shop-ident">
+        {card.headline ? <p className="tpl-headline">{card.headline}</p> : null}
+        <div className="tpl-status-wrap">
+          <StatusPill status={card.status} />
+        </div>
+      </div>
+      <TemplateBody card={card} url={url} vcardHref={vcardHref} />
+    </div>
+  );
+}
+
 const TEMPLATES = {
   salon: SalonTemplate,
   clinic: ClinicTemplate,
@@ -207,6 +357,11 @@ const TEMPLATES = {
   cafe: CafeTemplate,
   estate: EstateTemplate,
   fit: FitTemplate,
+  glam: GlamTemplate,
+  spa: SpaTemplate,
+  boutique: BoutiqueTemplate,
+  jewel: JewelTemplate,
+  shop: ShopTemplate,
 };
 
 export function PaidCardTemplate({ theme, card, url, vcardHref }) {

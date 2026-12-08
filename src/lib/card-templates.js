@@ -56,6 +56,41 @@ export const CARD_TEMPLATES = {
     free: false,
     themeColor: "#0a0a0a",
   },
+  glam: {
+    id: "glam",
+    label: "Mirror glam",
+    category: "Makeup & parlour",
+    free: false,
+    themeColor: "#1a0f14",
+  },
+  spa: {
+    id: "spa",
+    label: "Quiet calm",
+    category: "Spa & wellness",
+    free: false,
+    themeColor: "#eef3ef",
+  },
+  boutique: {
+    id: "boutique",
+    label: "Editorial rack",
+    category: "Fashion & boutique",
+    free: false,
+    themeColor: "#f7f4ef",
+  },
+  jewel: {
+    id: "jewel",
+    label: "Midnight gold",
+    category: "Jewellery",
+    free: false,
+    themeColor: "#0c1220",
+  },
+  shop: {
+    id: "shop",
+    label: "Neighbourhood desk",
+    category: "Local business",
+    free: false,
+    themeColor: "#eef1f6",
+  },
 };
 
 /** @deprecated use CARD_TEMPLATES — kept so older imports still resolve. */
