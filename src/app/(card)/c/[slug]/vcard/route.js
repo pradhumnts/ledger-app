@@ -30,14 +30,17 @@ async function photoBase64(url) {
 }
 
 /** /c/SLUG/vcard → the card as a .vcf that opens "Add to contacts". */
-export async function GET(_request, { params }) {
+export async function GET(request, { params }) {
   const { slug } = await params;
+  const isPreview = new URL(request.url).searchParams.get("preview") === "1";
   const loaded = await loadCard(slug);
   if (!loaded) return new Response("Not found", { status: 404 });
 
   const { card } = loaded;
   const vcard = cardVcard(card, { photo: await photoBase64(card.photo), cardUrl: cardUrl(slug) });
-  after(() => recordCardEvent(slug, "save").catch(() => {}));
+  if (!isPreview) {
+    after(() => recordCardEvent(slug, "save").catch(() => {}));
+  }
 
   const filename = vcardFilename(card);
   return new Response(vcard, {

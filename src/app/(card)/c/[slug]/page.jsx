@@ -42,14 +42,17 @@ export async function generateViewport({ params }) {
   return { themeColor: cardThemeColor(loaded?.card?.theme) };
 }
 
-export default async function CardPage({ params }) {
+export default async function CardPage({ params, searchParams }) {
   const { slug } = await params;
+  const query = await searchParams;
+  const isPreview = query?.preview === "1";
   const loaded = await loadCard(slug);
   if (!loaded) notFound();
 
-  if (!isLinkPreviewBot((await headers()).get("user-agent"))) {
+  if (!isPreview && !isLinkPreviewBot((await headers()).get("user-agent"))) {
     after(() => recordCardEvent(slug, "view").catch(() => {}));
   }
 
-  return <BusinessCard card={loaded.card} url={cardUrl(slug)} vcardHref={`/c/${slug}/vcard`} />;
+  const vcardHref = isPreview ? `/c/${slug}/vcard?preview=1` : `/c/${slug}/vcard`;
+  return <BusinessCard card={loaded.card} url={cardUrl(slug)} vcardHref={vcardHref} />;
 }
