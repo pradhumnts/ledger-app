@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Navigation, Phone, UserPlus, X } from "lucide-react";
+import { Loader2, Navigation, Phone, UserPlus, X } from "lucide-react";
 import { formatPhone, initials, mapsHref, resolveCardTemplate, whatsappHref } from "@/lib/cards";
 import { PaidCardTemplate } from "@/components/cards/card-templates";
 import { ShareButton } from "@/components/cards/share-button";
@@ -58,6 +58,29 @@ function MoneyKitCard({ card, url, vcardHref }) {
   const place = [card.title, card.address].filter(Boolean).join(" · ");
   const directions = mapsHref(card);
   const [ownOpen, setOwnOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [androidHint, setAndroidHint] = useState(false);
+  const savingTimer = useRef(null);
+  const hintTimer = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (savingTimer.current) window.clearTimeout(savingTimer.current);
+      if (hintTimer.current) window.clearTimeout(hintTimer.current);
+    };
+  }, []);
+
+  const handleSaveClick = () => {
+    setSaving(true);
+    if (savingTimer.current) window.clearTimeout(savingTimer.current);
+    savingTimer.current = window.setTimeout(() => setSaving(false), 1600);
+
+    if (typeof navigator === "undefined" || !/Android/i.test(navigator.userAgent)) return;
+    setAndroidHint(true);
+    if (hintTimer.current) window.clearTimeout(hintTimer.current);
+    hintTimer.current = window.setTimeout(() => setAndroidHint(false), 9000);
+  };
+
   const actions = [
     card.whatsapp && { href: whatsappHref(card.whatsapp), label: "WhatsApp", icon: "whatsapp" },
     card.phone && { href: `tel:${card.phone}`, label: "Call", icon: "call" },
@@ -146,10 +169,21 @@ function MoneyKitCard({ card, url, vcardHref }) {
           <div className="mt-4 flex gap-2">
             <a
               href={vcardHref}
+              onClick={handleSaveClick}
+              aria-busy={saving || undefined}
               className="flex h-14 flex-1 items-center justify-center gap-2.5 rounded-full bg-[#c1f07f] text-[16px] font-bold text-[#062D1A] transition active:scale-[0.98]"
             >
-              <UserPlus className="size-5" strokeWidth={2} />
-              Save contact
+              {saving ? (
+                <>
+                  <Loader2 className="size-5 animate-spin" strokeWidth={2.25} />
+                  Saving…
+                </>
+              ) : (
+                <>
+                  <UserPlus className="size-5" strokeWidth={2} />
+                  Save contact
+                </>
+              )}
             </a>
             <ShareButton
               url={url}
@@ -157,6 +191,24 @@ function MoneyKitCard({ card, url, vcardHref }) {
               className="grid size-14 shrink-0 place-items-center rounded-full border border-white/15 bg-white/10 text-white"
             />
           </div>
+          {androidHint ? (
+            <div
+              role="status"
+              className="mt-2.5 flex items-center justify-between gap-2 rounded-2xl border border-[#c1f07f]/25 bg-[#c1f07f]/12 px-3.5 py-2.5 text-[12.5px] leading-snug text-[#f4f7f2]"
+            >
+              <span>
+                Contact file downloaded. Tap <strong className="font-semibold text-[#c1f07f]">Open</strong> to add to Contacts.
+              </span>
+              <button
+                type="button"
+                onClick={() => setAndroidHint(false)}
+                aria-label="Dismiss"
+                className="shrink-0 rounded-full p-1 text-white/60 hover:text-white"
+              >
+                <X className="size-3.5" />
+              </button>
+            </div>
+          ) : null}
           <p className="mt-3 text-center text-[12px] text-white/40">A MoneyKit card</p>
         </div>
       </article>
