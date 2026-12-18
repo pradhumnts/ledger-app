@@ -350,6 +350,74 @@ export function ShopTemplate({ card, url, vcardHref }) {
   );
 }
 
+export function BridalTemplate({ card, url, vcardHref }) {
+  const role = cardRoleLine(card);
+  return (
+    <div className="tpl tpl-bridal">
+      <div className="tpl-bridal-top">
+        <p className="tpl-bridal-kicker">{card.company || "Bridal Studio"}</p>
+        <div className="tpl-bridal-frame">
+          <div className="tpl-bridal-arch">
+            <Photo src={card.photo} alt={card.name} className="size-full object-cover object-[center_18%]" />
+          </div>
+        </div>
+        <h1 className="tpl-bridal-name">{card.name || card.company}</h1>
+        {role ? <p className="tpl-role">{role}</p> : null}
+        {card.headline ? <p className="tpl-headline">{card.headline}</p> : null}
+        <div className="tpl-status-wrap">
+          <StatusPill status={card.status} />
+        </div>
+      </div>
+      <TemplateBody card={card} url={url} vcardHref={vcardHref} />
+    </div>
+  );
+}
+
+export function BlushTemplate({ card, url, vcardHref }) {
+  const role = cardRoleLine(card);
+  return (
+    <div className="tpl tpl-blush">
+      <div className="tpl-blush-top">
+        <div className="tpl-blush-bar">
+          <span className="tpl-blush-word">{card.company || "Beauty Studio"}</span>
+          <StatusPill status={card.status} />
+        </div>
+        <div className="tpl-blush-card">
+          <Photo src={card.photo} alt={card.name} className="size-full object-cover object-[center_20%]" />
+        </div>
+        <h1 className="tpl-blush-name">{card.name || card.company}</h1>
+        {role ? <p className="tpl-role">{role}</p> : null}
+        {card.headline ? <p className="tpl-headline">{card.headline}</p> : null}
+      </div>
+      <TemplateBody card={card} url={url} vcardHref={vcardHref} />
+    </div>
+  );
+}
+
+export function VelvetTemplate({ card, url, vcardHref }) {
+  const role = cardRoleLine(card);
+  return (
+    <div className="tpl tpl-velvet">
+      <div className="tpl-velvet-hero">
+        <Photo src={card.photo} alt={card.name} className="size-full object-cover object-[center_18%]" />
+        <div className="tpl-velvet-frame" />
+        <div className="tpl-velvet-veil" />
+        <div className="tpl-velvet-top">
+          <span className="tpl-velvet-kicker">{card.company || "Atelier"}</span>
+          <StatusPill status={card.status} />
+        </div>
+        <div className="tpl-velvet-ident">
+          <h1 className="tpl-velvet-name">{card.name || card.company}</h1>
+          {role ? <p className="tpl-role">{role}</p> : null}
+          <span className="tpl-velvet-rule" aria-hidden />
+        </div>
+      </div>
+      {card.headline ? <p className="tpl-headline tpl-velvet-headline">{card.headline}</p> : null}
+      <TemplateBody card={card} url={url} vcardHref={vcardHref} />
+    </div>
+  );
+}
+
 const TEMPLATES = {
   salon: SalonTemplate,
   clinic: ClinicTemplate,
@@ -359,6 +427,9 @@ const TEMPLATES = {
   fit: FitTemplate,
   glam: GlamTemplate,
   spa: SpaTemplate,
+  bridal: BridalTemplate,
+  blush: BlushTemplate,
+  velvet: VelvetTemplate,
   boutique: BoutiqueTemplate,
   jewel: JewelTemplate,
   shop: ShopTemplate,

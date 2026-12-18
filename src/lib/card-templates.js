@@ -70,6 +70,27 @@ export const CARD_TEMPLATES = {
     free: false,
     themeColor: "#eef3ef",
   },
+  bridal: {
+    id: "bridal",
+    label: "Royal bridal",
+    category: "Bridal & mehndi",
+    free: false,
+    themeColor: "#2a0d14",
+  },
+  blush: {
+    id: "blush",
+    label: "Rose studio",
+    category: "Nails & lashes",
+    free: false,
+    themeColor: "#fdf4f5",
+  },
+  velvet: {
+    id: "velvet",
+    label: "Noir atelier",
+    category: "Hair & skin studio",
+    free: false,
+    themeColor: "#14110f",
+  },
   boutique: {
     id: "boutique",
     label: "Editorial rack",
