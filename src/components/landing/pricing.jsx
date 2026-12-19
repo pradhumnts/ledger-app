@@ -1,60 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import { Check, Sparkles } from "lucide-react";
-import {
-  FREE_FEATURES,
-  WEBSITE_PLANS,
-  formatRupees,
-  monthsFree,
-} from "@/lib/landing-pricing";
+import { FREE_FEATURES, WEBSITE_PLANS, formatRupees } from "@/lib/landing-pricing";
 import { cn } from "@/lib/utils";
 import { installHref } from "./primitives";
 
-const YEARLY_SAVING = monthsFree(WEBSITE_PLANS[0]);
-
-function PeriodToggle({ yearly, onChange }) {
+function FeatureList({ items, dark = false, columns = false }) {
   return (
-    <div
-      role="radiogroup"
-      aria-label="Billing period"
-      className="relative inline-flex rounded-full bg-white p-1.5 shadow-[0_10px_30px_-12px_rgba(11,48,31,0.25)] ring-1 ring-black/5"
-    >
-      {[
-        { value: false, label: "Monthly" },
-        { value: true, label: "Yearly" },
-      ].map((option) => (
-        <button
-          key={option.label}
-          type="button"
-          role="radio"
-          aria-checked={yearly === option.value}
-          onClick={() => onChange(option.value)}
-          className={cn(
-            "relative flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors duration-200",
-            yearly === option.value ? "bg-forest text-white" : "text-zinc-600 hover:text-zinc-950",
-          )}
-        >
-          {option.label}
-          {option.value ? (
-            <span
-              className={cn(
-                "rounded-full px-2 py-0.5 text-[11px] font-semibold",
-                yearly ? "bg-lime text-forest" : "bg-lime-soft text-forest",
-              )}
-            >
-              {YEARLY_SAVING} months free
-            </span>
-          ) : null}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function FeatureList({ items, dark = false }) {
-  return (
-    <ul className="space-y-3">
+    <ul className={cn(columns ? "grid gap-x-6 gap-y-3 sm:grid-cols-2" : "space-y-3")}>
       {items.map((item) => (
         <li key={item} className="flex gap-3 text-[15px] leading-snug">
           <span
@@ -72,9 +25,9 @@ function FeatureList({ items, dark = false }) {
   );
 }
 
-function Price({ amount, suffix, note, dark }) {
+function Price({ amount, suffix, note, dark, className }) {
   return (
-    <div className="mt-6">
+    <div className={cn("mt-6", className)}>
       <p className="flex items-baseline gap-1.5">
         <span className={cn("text-5xl font-semibold tracking-[-0.04em] tabular-nums", dark ? "text-white" : "text-zinc-950")}>
           {amount}
@@ -86,32 +39,15 @@ function Price({ amount, suffix, note, dark }) {
   );
 }
 
-function CardButton({ children, dark }) {
-  return (
-    <a
-      href={installHref("web-pricing")}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        "mt-8 inline-flex h-12 w-full items-center justify-center rounded-2xl text-[15px] font-semibold transition-[translate,background-color] duration-200 hover:-translate-y-0.5",
-        dark ? "bg-lime text-forest" : "bg-zinc-950 text-white hover:bg-black",
-      )}
-    >
-      {children}
-    </a>
-  );
-}
-
-function PlanCard({ plan, yearly }) {
+function PlanCard({ plan }) {
   const dark = Boolean(plan.featured);
-  const amount = yearly ? plan.yearly : plan.monthly;
   const perMonth = Math.round(plan.yearly / 12);
   return (
     <div
       className={cn(
         "relative flex flex-col rounded-[2rem] p-7 sm:p-8",
         dark
-          ? "bg-forest text-white shadow-[0_40px_80px_-30px_rgba(11,48,31,0.7)] lg:-my-4 lg:py-12"
+          ? "bg-forest text-white shadow-[0_40px_80px_-30px_rgba(11,48,31,0.7)]"
           : "border border-black/[0.06] bg-white shadow-[0_20px_60px_-30px_rgba(11,48,31,0.25)]",
       )}
     >
@@ -128,9 +64,9 @@ function PlanCard({ plan, yearly }) {
         <p className={cn("mt-1 text-sm", dark ? "text-white/65" : "text-zinc-500")}>{plan.tagline}</p>
         <Price
           dark={dark}
-          amount={formatRupees(amount)}
-          suffix={yearly ? "/year" : "/month"}
-          note={yearly ? `Just ${formatRupees(perMonth)} a month` : `Or ${formatRupees(plan.yearly)} a year`}
+          amount={formatRupees(plan.yearly)}
+          suffix="/year"
+          note={`Just ${formatRupees(perMonth)} a month`}
         />
         <div className={cn("my-7 h-px", dark ? "bg-white/10" : "bg-zinc-100")} />
         {plan.lead ? (
@@ -138,7 +74,43 @@ function PlanCard({ plan, yearly }) {
         ) : null}
         <FeatureList items={plan.features} dark={dark} />
         <div className="mt-auto">
-          <CardButton dark={dark}>Start your website</CardButton>
+          <a
+            href={`/website/buy?tier=${plan.id}`}
+            className={cn(
+              "mt-8 inline-flex h-12 w-full items-center justify-center rounded-2xl text-[15px] font-semibold transition-[translate,background-color] duration-200 hover:-translate-y-0.5",
+              dark ? "bg-lime text-forest" : "bg-zinc-950 text-white hover:bg-black",
+            )}
+          >
+            Buy yearly
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FreePlan() {
+  return (
+    <div className="rounded-[2rem] border border-black/[0.06] bg-white p-7 shadow-[0_20px_60px_-30px_rgba(11,48,31,0.2)] sm:p-8 lg:p-10">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-12">
+        <div>
+          <p className="inline-flex items-center gap-2 rounded-full bg-lime-soft px-3 py-1 text-xs font-semibold text-forest">
+            Free forever
+          </p>
+          <h3 className="mt-4 text-2xl font-semibold tracking-tight text-zinc-950">MoneyKit app</h3>
+          <p className="mt-1.5 text-[15px] text-zinc-500">Everything to bill and get paid.</p>
+          <Price amount="₹0" suffix="forever" note="No card needed" className="mt-5" />
+          <a
+            href={installHref("web-pricing")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-7 inline-flex h-12 w-full items-center justify-center rounded-2xl bg-zinc-950 text-[15px] font-semibold text-white transition-[translate,background-color] duration-200 hover:-translate-y-0.5 hover:bg-black sm:w-auto sm:min-w-[12rem] sm:px-8"
+          >
+            Download free
+          </a>
+        </div>
+        <div className="border-t border-zinc-100 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+          <FeatureList items={FREE_FEATURES} columns />
         </div>
       </div>
     </div>
@@ -146,8 +118,6 @@ function PlanCard({ plan, yearly }) {
 }
 
 export function Pricing() {
-  const [yearly, setYearly] = useState(false);
-
   return (
     <section id="pricing" className="relative overflow-hidden bg-paper py-24 sm:py-32">
       <div
@@ -162,7 +132,7 @@ export function Pricing() {
           <h2 className="mt-4 text-[2.1rem] leading-[1.05] font-semibold tracking-[-0.03em] text-balance text-zinc-950 sm:text-5xl">
             Billing is free.{" "}
             <span className="mt-1 inline-block font-display leading-[1.15] font-normal tracking-normal text-wrap text-mint italic sm:mt-0 sm:leading-[1.05]">
-              Websites from less than{" "}
+              Grow from less than{" "}
               <span className="whitespace-nowrap">
                 a{" "}
                 <span className="relative isolate inline-block px-[0.08em] text-forest">
@@ -177,31 +147,23 @@ export function Pricing() {
             </span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-pretty text-zinc-600 sm:text-lg">
-            Use MoneyKit for bills, dues and UPI at no cost. Add a website when you’re ready to grow.
+            Use MoneyKit for bills, dues and UPI at no cost. Add a plan when you’re ready to grow — on the web or in the
+            app.
           </p>
-          <div className="mt-8">
-            <PeriodToggle yearly={yearly} onChange={setYearly} />
-          </div>
         </div>
 
-        <div data-reveal className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-stretch">
-          <div className="flex flex-col rounded-[2rem] border border-black/[0.06] bg-white/70 p-7 shadow-[0_20px_60px_-30px_rgba(11,48,31,0.2)] sm:p-8">
-            <h3 className="text-lg font-semibold">MoneyKit app</h3>
-            <p className="mt-1 text-sm text-zinc-500">Everything to bill and get paid.</p>
-            <Price amount="₹0" suffix="forever" note="No card needed" />
-            <div className="my-7 h-px bg-zinc-100" />
-            <FeatureList items={FREE_FEATURES} />
-            <div className="mt-auto">
-              <CardButton>Download free</CardButton>
-            </div>
+        <div data-reveal className="mt-14 space-y-10">
+          <FreePlan />
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:items-stretch lg:gap-7">
+            {WEBSITE_PLANS.map((plan) => (
+              <PlanCard key={plan.id} plan={plan} />
+            ))}
           </div>
-          {WEBSITE_PLANS.map((plan) => (
-            <PlanCard key={plan.id} plan={plan} yearly={yearly} />
-          ))}
         </div>
 
         <p className="mt-10 text-center text-xs text-zinc-500">
-          Website plans are subscriptions paid inside the app through Google Play. Cancel anytime from Google Play.
+          Yearly plans renew automatically. Buy on the web with Razorpay, or inside the app through Google Play / the App
+          Store. Cancel anytime from your plan page or the store.
         </p>
       </div>
     </section>

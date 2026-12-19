@@ -19,6 +19,10 @@ export const FAQS = [
     a: "English, Hindi and Hinglish. You can switch anytime from settings, and type by speaking in English or Hindi.",
   },
   {
+    q: "Is the digital business card free?",
+    a: "Yes. Every shop gets a free MoneyKit digital business card with its own shareable link, in-app QR code and one-tap Save Contact. The Premium plan unlocks 14 extra designer themes tailored for salons, clinics, cafés, boutiques, CAs and more.",
+  },
+  {
     q: "How do I get my website?",
     a: "Open Tools in the app, pick a design and colours, and check your details. Sample text and photos for your kind of business are already filled in. Your website goes live as soon as you subscribe.",
   },
@@ -27,8 +31,8 @@ export const FAQS = [
     a: "Anytime. Update prices, photos, offers and colours from the app and your website updates within moments.",
   },
   {
-    q: "How do I cancel a website plan?",
-    a: "Plans are Google Play subscriptions, so you can cancel anytime from the Subscriptions page in Google Play.",
+    q: "How do I cancel a plan?",
+    a: "Yearly plans renew automatically until you cancel. Plans bought on the web cancel from moneykitapp.com/website/manage. Plans bought in the app cancel from Google Play or App Store subscriptions.",
   },
 ];
 

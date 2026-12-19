@@ -11,22 +11,30 @@ test("Play base plans map to their tier", () => {
   assert.equal(planTier("standard8-yearly"), "standard");
   assert.equal(planTier("standard4-annual"), "standard");
   assert.equal(planTier("standards-monthly"), "basic");
+  assert.equal(planTier("premium-yearly"), "premium");
   assert.equal(planTier(null), "basic");
 });
 
-test("App Store products carry their tier", () => {
+test("App Store and web products carry their tier", () => {
   assert.equal(planTier("website_yearly_referral"), "basic");
   assert.equal(planTier("website_standard_monthly"), "standard");
   assert.equal(planTier("website_standard_yearly_referral"), "standard");
   assert.equal(planTier("website_standard4_yearly"), "standard");
   assert.equal(planTier("website_standard8_monthly"), "standard");
+  assert.equal(planTier("website_premium_yearly"), "premium");
+  assert.equal(planTier("basic-yearly"), "basic");
+  assert.equal(planTier("standard-yearly"), "standard");
+  assert.equal(planTier("premium-yearly"), "premium");
 });
 
 test("Plans include 0, 1, 4 or 8 service pages", () => {
   assert.equal(planPages("monthly"), 0);
   assert.equal(planPages("website_yearly"), 0);
+  assert.equal(planPages("basic-yearly"), 0);
   assert.equal(planPages("standard-monthly"), 1);
   assert.equal(planPages("website_standard_yearly_referral"), 1);
+  assert.equal(planPages("standard-yearly"), 1);
+  assert.equal(planPages("premium-yearly"), 1);
   assert.equal(planPages("standard4-monthly"), 4);
   assert.equal(planPages("website_standard4_yearly"), 4);
   assert.equal(planPages("standard8-yearly"), 8);

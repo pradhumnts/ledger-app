@@ -3,6 +3,7 @@ import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { markThemePaid } from "@/lib/supabase/unlock-theme";
 import { notifyThemePurchase } from "@/lib/ops-email";
 import { isValidWebhookSignature } from "@/lib/razorpay";
+import { applyRazorpaySubscriptionEvent } from "@/lib/sites/razorpay-subscription";
 
 export const runtime = "nodejs";
 
@@ -26,6 +27,25 @@ export async function POST(request) {
   }
 
   const type = String(event.event || "");
+
+  // Website plans (Razorpay Subscriptions) — sync before theme one-time orders.
+  if (
+    type.startsWith("subscription.") ||
+    event.payload?.subscription?.entity ||
+    event.payload?.payment?.entity?.subscription_id
+  ) {
+    try {
+      await applyRazorpaySubscriptionEvent(admin, event);
+    } catch {
+      return NextResponse.json({ error: "subscription sync failed" }, { status: 500 });
+    }
+    if (type.startsWith("subscription.")) {
+      return NextResponse.json({ ok: true });
+    }
+    // payment.captured on a subscription may also unlock nothing for themes;
+    // fall through only if there is a theme order id.
+  }
+
   if (type === "payment.failed") {
     const orderId = event.payload?.payment?.entity?.order_id;
     if (orderId) {
@@ -48,7 +68,7 @@ export async function POST(request) {
   const paymentId = payment.id || "";
   const notes = payment.notes || order.notes || {};
 
-  if (!orderId) {
+  if (!orderId || payment.subscription_id) {
     return NextResponse.json({ ok: true });
   }
 

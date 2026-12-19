@@ -57,7 +57,8 @@ function jump(scroll) {
  * Demo Google reviews and MoneyKit Instagram show on the static demo only
  * (`&reviews=0` / `&instagram=0` hide them); the in-app embed still waits for the shop's own connections.
  * `&plan=basic` shows the Basic website: no offers, service pages, reviews or
- * Instagram. No `plan` (or `&plan=standard`) shows everything.
+ * Instagram. No `plan` (or `&plan=standard`) shows everything. The in-app
+ * WebView sends `?embed=1&plan=basic|standard` for the unpaid plan toggle.
  *
  * Service pages switch in place: `#page=slug` links open one, `#home…` links go
  * back, and `__mkSite.showPage(id)` / a `scroll` to a page id opens it from the app.
@@ -168,6 +169,10 @@ export function PreviewClient() {
       setDoc: (next) => handle({ type: "doc", doc: next }),
       scrollTo: (section) => handle({ type: "scroll", section }),
       showPage: (id) => handle({ type: "page", page: id }),
+      /** True while a Standard service page is open (not the home view). */
+      isOnPage: () => Boolean(pageRef.current),
+      /** Leave a service page and return home (optionally to a `#section`). */
+      goHome: (hash = "") => showHome(hash || ""),
     };
     // The app can hand the draft over before the page loads, saving a round trip.
     if (embedded && window.__mkInitialDoc) handle({ type: "doc", doc: window.__mkInitialDoc });
@@ -187,11 +192,16 @@ export function PreviewClient() {
 
   if (!doc) return <div className="min-h-dvh bg-[#f6f1e7]" />;
 
-  // Static marketing demos only — not the in-app WebView, where the shop's own links apply.
   // Resolve pack defaults first so Instagram gets bridal/mehendi photos, not empty → landing fallbacks.
-  // `?plan=basic` hides every Standard-only part; the embed keeps the app's own gating.
-  const standard = embedded || isStandardPlan(params);
-  const showDemoSocial = !embedded && standard;
+  // Respect `?plan=` in the embed (app Basic/Standard toggle). Without `plan`, embed still
+  // shows Standard chrome and the app shapes the draft; marketing demos use plan as before.
+  const planParam = params.get("plan");
+  const standard = planParam
+    ? isStandardPlan(params)
+    : embedded || isStandardPlan(params);
+  // Sample reviews/Instagram for marketing demos, and for the in-app Standard plan preview
+  // so unpaid shops can see what Standard adds before they connect Google/Instagram.
+  const showDemoSocial = standard && (!embedded || planParam === "standard");
   const resolved = showDemoSocial ? withSiteDefaults(doc) : doc;
   const reviews =
     showDemoSocial && params.get("reviews") !== "0" ? demoGoogleReviews() : null;

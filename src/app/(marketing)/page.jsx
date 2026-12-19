@@ -1,4 +1,5 @@
 import { RevealOnScroll } from "@/components/sites/reveal";
+import { BusinessCardShowcase } from "@/components/landing/business-card-showcase";
 import { BusinessMarquee } from "@/components/landing/business-marquee";
 import { FinalCta, SiteFooter } from "@/components/landing/closing";
 import { FAQS, Faq } from "@/components/landing/faq";
@@ -15,7 +16,7 @@ import { jsonLdScript } from "@/lib/sites/seo";
 
 const TITLE = `${APP_NAME} — Bills, UPI payments & your own business website`;
 const DESCRIPTION =
-  "Free billing app for Indian shops and small businesses. Make bills, share them on WhatsApp, get paid with UPI, track dues and get your own website.";
+  "Free billing app for Indian shops and small businesses. Make bills, share them on WhatsApp, get paid with UPI, share a digital business card and get your own website.";
 const OG_IMAGE = { url: "/landing/og.jpg", width: 1200, height: 630, alt: APP_NAME };
 
 export const metadata = {
@@ -47,8 +48,8 @@ const STRUCTURED_DATA = [
       { "@type": "Offer", name: "MoneyKit app", price: "0", priceCurrency: "INR" },
       ...WEBSITE_PLANS.map((plan) => ({
         "@type": "Offer",
-        name: `${plan.name} (monthly)`,
-        price: String(plan.monthly),
+        name: `${plan.name} plan (yearly)`,
+        price: String(plan.yearly),
         priceCurrency: "INR",
       })),
     ],
@@ -74,6 +75,7 @@ export default function LandingPage() {
         <BusinessMarquee />
         <Features />
         <WebsiteShowcase />
+        <BusinessCardShowcase />
         <ThemesShowcase />
         <Pricing />
         <Faq />

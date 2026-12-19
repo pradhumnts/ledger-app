@@ -6,6 +6,7 @@ import { installHref } from "./primitives";
 const NAV = [
   { href: "#features", label: "Features" },
   { href: "#website", label: "Website" },
+  { href: "#card", label: "Business card" },
   { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
 ];

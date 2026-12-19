@@ -1209,7 +1209,7 @@ function StudioServicePage({ page, pages, ui, business, sections, nav, links, wh
           page={page}
           ui={ui}
           cta={cta}
-          backHref={homeLink(nav, "#explore")}
+          backHref={homeLink(nav)}
         />
         <ServiceDetails page={page} />
         {page.images.length ? (

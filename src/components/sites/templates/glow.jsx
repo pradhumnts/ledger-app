@@ -1075,7 +1075,7 @@ function GlowServicePage({ page, pages, ui, business, sections, nav, links, what
           page={page}
           ui={ui}
           cta={primary}
-          backHref={homeLink(nav, "#explore")}
+          backHref={homeLink(nav)}
         />
         <ServiceDetails page={page} />
         {page.images.length ? (

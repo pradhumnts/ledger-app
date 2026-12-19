@@ -14,6 +14,7 @@ import {
 import { activeGrant } from "@/lib/referrals/grants";
 import { appleSitePlan } from "@/lib/sites/apple-plans";
 import { planPages, planTier } from "@/lib/sites/plan-tiers";
+import { refreshRazorpaySubscriptionRow } from "@/lib/sites/razorpay-subscription";
 import { SERVICE_PAGE_IDS } from "@/lib/sites/service-pages";
 import { onSubscriptionSaved } from "@/lib/referrals/store";
 import { indianMobileDigits } from "@/lib/supabase/phone";
@@ -351,9 +352,9 @@ async function refreshAppleSubscription(admin, row) {
 
 /** Re-read a stored row from whichever store sold it. */
 export async function refreshSubscription(admin, row) {
-  return row?.provider === "apple"
-    ? refreshAppleSubscription(admin, row)
-    : refreshPlaySubscription(admin, row);
+  if (row?.provider === "apple") return refreshAppleSubscription(admin, row);
+  if (row?.provider === "razorpay") return refreshRazorpaySubscriptionRow(admin, row);
+  return refreshPlaySubscription(admin, row);
 }
 
 export async function activeSubscription(admin, userId) {
@@ -376,9 +377,15 @@ export async function activeSubscription(admin, userId) {
   return isActiveRow(fresh) ? fresh : null;
 }
 
+function planStore(provider) {
+  if (provider === "apple") return "apple";
+  if (provider === "razorpay") return "razorpay";
+  return "play";
+}
+
 function planSummary(row) {
-  return {
-    store: row.provider === "apple" ? "apple" : "play",
+  const summary = {
+    store: planStore(row.provider),
     productId: row.product_id,
     basePlanId: row.base_plan_id,
     tier: planTier(row.base_plan_id || row.product_id),
@@ -387,15 +394,21 @@ function planSummary(row) {
     autoRenewing: Boolean(row.auto_renewing),
     state: row.state,
   };
+  if (row.provider === "razorpay") {
+    summary.purchaseToken = row.purchase_token;
+    summary.subscriptionId = row.order_id || "";
+  }
+  return summary;
 }
 
 /**
  * Whether this signed-in shop may publish, and why:
  * `free` (launch test mode), `owner` (allowlisted number), `play` (a paid
- * plan from either store; `store` says which) or `grant` (a free month,
- * e.g. from the bill challenge). `tier` is "basic" or "standard";
- * allowlisted numbers get the top tier. `pages`: service pages the site may show.
- * `instagram`: whether the app offers Instagram connect (see `instagramAllowed`).
+ * plan from Play/Apple/Razorpay; `store` says which) or `grant` (a free month,
+ * e.g. from the bill challenge). `tier` is "basic", "standard" or "premium";
+ * allowlisted numbers get Standard with all service pages. `pages`: service
+ * pages the site may show. `instagram`: whether the app offers Instagram
+ * connect (see `instagramAllowed`).
  */
 export async function siteAccess(admin, user) {
   return { ...(await planAccess(admin, user)), instagram: instagramAllowed(user) };
@@ -410,7 +423,14 @@ async function planAccess(admin, user) {
     activeSubscription(admin, user.id),
     activeGrant(admin, user.id),
   ]);
-  if (row) return { active: true, source: "play", ...planSummary(row) };
+  if (row) {
+    const summary = planSummary(row);
+    return {
+      active: true,
+      source: summary.store === "razorpay" ? "razorpay" : "play",
+      ...summary,
+    };
+  }
   if (grant) {
     return {
       active: true,

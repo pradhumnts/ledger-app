@@ -111,8 +111,18 @@ export function servicePageMessage(businessName, title) {
  */
 export const PREVIEW_NAV = { home: "#home", pagePrefix: "#page=" };
 
+/**
+ * Home URL, optionally scrolled to a section. Preview uses `#home` / `#home#explore`
+ * (single-page switcher); live sites use `/` or `/sites/{slug}` + `#section`.
+ */
 export function homeLink(nav, hash = "") {
-  return `${nav?.home ?? PREVIEW_NAV.home}${hash}`;
+  const home = nav?.home ?? PREVIEW_NAV.home;
+  if (!hash) return home;
+  const fragment = hash.startsWith("#") ? hash.slice(1) : hash;
+  if (!fragment) return home;
+  // Preview home is itself a hash (`#home`) — keep `#home#section` for the switcher.
+  if (home.startsWith("#")) return `${home}#${fragment}`;
+  return `${home}#${fragment}`;
 }
 
 export function pageLink(nav, page) {

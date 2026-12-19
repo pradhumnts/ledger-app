@@ -1,12 +1,12 @@
 /**
- * Prices shown on the moneykitapp.com landing page. They mirror the store prices
- * in the shop app (`moneykit/src/lib/site-subscription.js`, `bill-themes.js`,
- * `qr-themes.js`); the stores charge their own live price, so keep these in step.
+ * Prices shown on the moneykitapp.com landing page. They mirror the yearly
+ * website plans sold in the app stores and on the web via Razorpay.
  */
 export const FREE_FEATURES = [
   "Bills, customers and dues",
   "UPI payment QR for any UPI app",
   "Share bills on WhatsApp, SMS or PDF",
+  "Free digital business card with link & QR",
   "Daily reminders for unshared bills and old dues",
   "Type by speaking, in English or Hindi",
   "English, हिन्दी and Hinglish",
@@ -16,9 +16,8 @@ export const FREE_FEATURES = [
 export const WEBSITE_PLANS = [
   {
     id: "basic",
-    name: "Website Basic",
+    name: "Basic",
     tagline: "Show your business on the internet.",
-    monthly: 149,
     yearly: 1499,
     features: [
       "Your own website link to share anywhere",
@@ -32,11 +31,9 @@ export const WEBSITE_PLANS = [
   },
   {
     id: "standard",
-    name: "Website Standard",
+    name: "Standard",
     tagline: "Service pages, offers and Google reviews.",
-    monthly: 249,
     yearly: 2499,
-    featured: true,
     lead: "Everything in Basic, plus",
     features: [
       "A page of its own for your top service",
@@ -45,12 +42,20 @@ export const WEBSITE_PLANS = [
       "A “Rate us on Google” link in every bill",
     ],
   },
+  {
+    id: "premium",
+    name: "Premium",
+    tagline: "Custom domain, business card and more.",
+    yearly: 4999,
+    featured: true,
+    lead: "Everything in Standard, plus",
+    features: [
+      "Free custom domain for your website",
+      "All 14 designer digital business card themes",
+      "Priority support when you need help",
+    ],
+  },
 ];
-
-/** Months saved by paying yearly instead of monthly, rounded like the app's badge. */
-export function monthsFree(plan) {
-  return Math.max(0, Math.round((plan.monthly * 12 - plan.yearly) / plan.monthly));
-}
 
 export function formatRupees(amount) {
   return `₹${amount.toLocaleString("en-IN")}`;

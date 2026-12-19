@@ -25,6 +25,7 @@ test("website tags keep the utm pairs their Play links used", () => {
   assert.equal(referrer(appLinkPlayUrl("site-404")), "utm_source=shop_site&utm_campaign=not_found");
   assert.equal(referrer(appLinkPlayUrl("web-logo")), "utm_source=website&utm_campaign=logo");
   assert.equal(referrer(appLinkPlayUrl("web-cta")), "utm_source=website&utm_campaign=cta");
+  assert.equal(referrer(appLinkPlayUrl("card")), "utm_source=business_card&utm_campaign=logo");
 });
 
 test("smart links point at /get", () => {

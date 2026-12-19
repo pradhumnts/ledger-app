@@ -70,8 +70,10 @@ const FOOTER_LINKS = [
     links: [
       { href: "#features", label: "Features" },
       { href: "#website", label: "Website" },
+      { href: "#card", label: "Business card" },
       { href: "#pricing", label: "Pricing" },
       { href: "/site-preview?template=glow&pack=beauty&plan=standard", label: "Demo website" },
+      { href: "/c/preview", label: "Demo business cards" },
     ],
   },
   {

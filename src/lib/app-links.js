@@ -20,6 +20,7 @@ const TAGS = {
   "site-404": { source: "shop_site", campaign: "not_found" },
   "web-logo": { source: "website", campaign: "logo" },
   "web-cta": { source: "website", campaign: "cta" },
+  card: { source: "business_card", campaign: "logo" },
 };
 
 const TAG = /^[a-z0-9_-]{1,32}$/;

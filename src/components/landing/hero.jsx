@@ -60,8 +60,8 @@ export function Hero() {
             className="lp-enter mt-6 max-w-xl text-base leading-relaxed text-pretty text-white/70 sm:text-lg"
             style={delay(440)}
           >
-            Make a bill in seconds, send it on WhatsApp, get paid with UPI and put your business
-            online. One simple app, made for Indian businesses.
+            Make a bill in seconds, send it on WhatsApp, get paid with UPI, share your digital
+            business card and put your shop online. One simple app, made for Indian businesses.
           </p>
 
           <div className="lp-enter mt-8 flex flex-col items-center gap-3 sm:flex-row" style={delay(560)}>

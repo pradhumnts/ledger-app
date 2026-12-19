@@ -59,6 +59,11 @@ export function isCardPath(pathname) {
   );
 }
 
+/** Web Razorpay checkout and plan management (`/website/buy`, `/website/manage`). */
+export function isWebsiteBillingPath(pathname) {
+  return pathname === "/website/buy" || pathname === "/website/manage";
+}
+
 /**
  * Everything the website still serves. The shop app lives in the React Native
  * app now, so any other page (onboarding, customers, bills…) redirects to `/`.
@@ -71,7 +76,8 @@ export function isWebAccessiblePath(pathname) {
     isReferralPath(pathname) ||
     isAppLinkPath(pathname) ||
     isStickerPath(pathname) ||
-    isCardPath(pathname)
+    isCardPath(pathname) ||
+    isWebsiteBillingPath(pathname)
   );
 }
 
