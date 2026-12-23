@@ -18,6 +18,7 @@ export const SERVICE_PAGE_IDS = [
 ];
 export const SERVICE_PAGES_TIER = "standard";
 export const STANDARD_SERVICE_PAGES = 1;
+export const PREMIUM_SERVICE_PAGES = 8;
 
 /** Slots a site may show, first ones first. */
 export function includedServicePageIds(count = STANDARD_SERVICE_PAGES) {

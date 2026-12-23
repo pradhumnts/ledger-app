@@ -34,7 +34,8 @@ test("Plans include 0, 1, 4 or 8 service pages", () => {
   assert.equal(planPages("standard-monthly"), 1);
   assert.equal(planPages("website_standard_yearly_referral"), 1);
   assert.equal(planPages("standard-yearly"), 1);
-  assert.equal(planPages("premium-yearly"), 1);
+  assert.equal(planPages("premium-yearly"), 8);
+  assert.equal(planPages("website_premium_yearly"), 8);
   assert.equal(planPages("standard4-monthly"), 4);
   assert.equal(planPages("website_standard4_yearly"), 4);
   assert.equal(planPages("standard8-yearly"), 8);

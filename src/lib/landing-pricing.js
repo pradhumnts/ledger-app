@@ -50,6 +50,7 @@ export const WEBSITE_PLANS = [
     featured: true,
     lead: "Everything in Standard, plus",
     features: [
+      "Up to 8 individual service pages",
       "Free custom domain for your website",
       "All 14 designer digital business card themes",
       "Priority support when you need help",

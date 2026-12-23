@@ -1,5 +1,5 @@
 import { appleSitePlan } from "./apple-plans.js";
-import { STANDARD_SERVICE_PAGES } from "./service-pages.js";
+import { PREMIUM_SERVICE_PAGES, STANDARD_SERVICE_PAGES } from "./service-pages.js";
 import { webSitePlan } from "./web-plans.js";
 
 /**
@@ -55,19 +55,18 @@ export function planTier(basePlanId) {
 }
 
 /**
- * Service pages a plan includes: none on Basic, 1 on Standard (or Apple
- * default), 4 or 8 on the bigger Standard plans, and Standard's default on
- * Premium until Premium gets its own page allotment.
+ * Service pages a plan includes: none on Basic, 1 on Standard (4 or 8 on the
+ * bigger legacy Standard plans), and 8 on Premium.
  */
 export function planPages(basePlanId) {
   const id = String(basePlanId || "");
   const tier = planTier(id);
   if (tier === "basic") return 0;
   const apple = appleSitePlan(id);
-  if (apple) return apple.pages || STANDARD_SERVICE_PAGES;
+  if (apple) return apple.pages || (tier === "premium" ? PREMIUM_SERVICE_PAGES : STANDARD_SERVICE_PAGES);
   const web = webSitePlan(id);
-  if (web) return web.pages ?? (tier === "premium" ? STANDARD_SERVICE_PAGES : 0);
-  if (tier === "premium") return STANDARD_SERVICE_PAGES;
+  if (web) return web.pages ?? (tier === "premium" ? PREMIUM_SERVICE_PAGES : 0);
+  if (tier === "premium") return PREMIUM_SERVICE_PAGES;
   if (tier !== "standard") return 0;
   const match = /^standard(\d+)-/.exec(id);
   return match ? Number(match[1]) : STANDARD_SERVICE_PAGES;

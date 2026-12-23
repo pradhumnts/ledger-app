@@ -21,7 +21,7 @@ export const WEB_SITE_PLANS = {
   },
   "premium-yearly": {
     tier: "premium",
-    pages: 1,
+    pages: 8,
     amountRupees: 4999,
     name: "Premium",
     tagline: "Custom domain, business card and more.",

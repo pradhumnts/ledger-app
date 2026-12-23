@@ -17,8 +17,8 @@ export const APPLE_SITE_PLANS = {
   website_standard4_yearly: { yearly: true, referral: false, tier: "standard", pages: 4 },
   website_standard8_monthly: { yearly: false, referral: false, tier: "standard", pages: 8 },
   website_standard8_yearly: { yearly: true, referral: false, tier: "standard", pages: 8 },
-  website_premium_yearly: { yearly: true, referral: false, tier: "premium", pages: 1 },
-  website_premium_yearly_referral: { yearly: true, referral: true, tier: "premium", pages: 1 },
+  website_premium_yearly: { yearly: true, referral: false, tier: "premium", pages: 8 },
+  website_premium_yearly_referral: { yearly: true, referral: true, tier: "premium", pages: 8 },
 };
 
 export function appleSitePlan(productId) {
