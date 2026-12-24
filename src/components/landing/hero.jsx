@@ -1,5 +1,5 @@
 import { CheckCheck, Globe, IndianRupee, Languages, ShieldCheck } from "lucide-react";
-import { PhoneFrame, PlayButton } from "./primitives";
+import { PhoneFrame, StoreButtons } from "./primitives";
 
 const delay = (ms) => ({ "--enter-delay": `${ms}ms` });
 
@@ -64,8 +64,8 @@ export function Hero() {
             business card and put your shop online. One simple app, made for Indian businesses.
           </p>
 
-          <div className="lp-enter mt-8 flex flex-col items-center gap-3 sm:flex-row" style={delay(560)}>
-            <PlayButton tag="web-hero" />
+          <div className="lp-enter mt-8 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center" style={delay(560)}>
+            <StoreButtons tag="web-hero" />
             <a
               href="#pricing"
               className="inline-flex h-14 items-center rounded-2xl border border-white/15 px-6 text-[15px] font-semibold text-white transition-colors hover:bg-white/[0.06]"

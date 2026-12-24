@@ -10,7 +10,7 @@ import {
   SUPPORT_EMAIL,
   SUPPORT_WHATSAPP,
 } from "@/lib/branding";
-import { PhoneFrame, PlayButton } from "./primitives";
+import { PhoneFrame, StoreButtons } from "./primitives";
 
 const WHATSAPP_URL = `https://wa.me/91${SUPPORT_WHATSAPP}?text=${encodeURIComponent(
   "Hi MoneyKit team,\n\nI have a question about the app.",
@@ -37,8 +37,8 @@ export function FinalCta() {
             <p className="mt-5 text-base leading-relaxed text-white/70 sm:text-lg">
               Download MoneyKit free, add your first customer and send a bill before your chai gets cold.
             </p>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <PlayButton tag="web-cta" />
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+              <StoreButtons tag="web-cta" />
               <a
                 href={WHATSAPP_URL}
                 target="_blank"

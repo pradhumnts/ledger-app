@@ -8,9 +8,9 @@ export function isPublicLegalPath(pathname) {
   );
 }
 
-/** Browser marketing site — landing, legal pages (not the signed-in shop app). */
+/** Browser marketing site — landing, industry pages, legal pages (not the signed-in shop app). */
 export function isMarketingPath(pathname) {
-  return pathname === "/" || isPublicLegalPath(pathname);
+  return pathname === "/" || pathname === "/beauty-parlours" || isPublicLegalPath(pathname);
 }
 
 /** Public UPI pay page and shared bill links — no login. */
